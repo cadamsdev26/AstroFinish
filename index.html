@@ -609,42 +609,6 @@
       font-weight: 800;
     }
 
-    .marquee {
-      overflow: hidden;
-      border-block: 1px solid rgba(243, 246, 248, 0.08);
-      margin-top: 54px;
-      background: rgba(2, 4, 8, 0.34);
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      gap: 18px;
-      align-items: center;
-      padding: 18px 0;
-      animation: marquee 34s linear infinite;
-    }
-
-    .marquee span {
-      color: rgba(243, 246, 248, 0.78);
-      font-size: 1.02rem;
-      font-weight: 850;
-      white-space: nowrap;
-    }
-
-    .marquee i {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--amber);
-      box-shadow: 0 0 14px rgba(221, 170, 89, 0.44);
-    }
-
-    .marquee i:nth-of-type(2n) {
-      background: var(--ice);
-      box-shadow: 0 0 14px rgba(143, 216, 234, 0.48);
-    }
-
     .section {
       padding: 86px 0;
     }
@@ -798,9 +762,8 @@
     }
 
     .comparison .before {
-      width: 50%;
+      clip-path: inset(0 50% 0 0);
       filter: saturate(0.52) brightness(0.58) contrast(0.82);
-      object-position: left center;
     }
 
     .comparison .after {
@@ -1253,15 +1216,6 @@
       }
     }
 
-    @keyframes marquee {
-      from {
-        transform: translateX(0);
-      }
-      to {
-        transform: translateX(-50%);
-      }
-    }
-
     @media (max-width: 980px) {
       .hero,
       .split-section,
@@ -1517,13 +1471,6 @@
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Now Live on Android</span><i></i><span>Native iPad &amp; Tablet Layouts</span><i></i><span>Linear FITS Develop</span><i></i><span>Tighten Stars Deconvolution</span><i></i><span>Hubble SHO &amp; HOO Palettes</span><i></i><span>Subject-Aware Denoise</span><i></i><span>Explain Mode</span><i></i><span>Batch Finish</span><i></i>
-        <span>Now Live on Android</span><i></i><span>Native iPad &amp; Tablet Layouts</span><i></i><span>Linear FITS Develop</span><i></i><span>Tighten Stars Deconvolution</span><i></i><span>Hubble SHO &amp; HOO Palettes</span><i></i><span>Subject-Aware Denoise</span><i></i><span>Explain Mode</span><i></i><span>Batch Finish</span><i></i>
-      </div>
-    </div>
-
     <section id="features" class="section shell reveal">
       <div class="section-head">
         <div>
@@ -1560,9 +1507,9 @@
     <section class="section shell reveal">
       <div class="split-section">
         <div class="split-card before-after">
-          <div class="comparison" aria-label="Before and after Orion Nebula M42 comparison">
-            <img class="after" src="landing-assets/home-m42-preview.jpg" alt="Finished Orion Nebula M42 astrophotography edit in AstroFinish">
-            <img class="before" src="landing-assets/home-m42-preview.jpg" alt="Faint unedited Orion Nebula M42 capture before AstroFinish">
+          <div class="comparison" aria-label="Before and after Heart Nebula IC 1805 comparison">
+            <img class="after" src="landing-assets/heart-nebula-preview.jpg" alt="Finished Heart Nebula IC 1805 Hubble SHO astrophotography edit in AstroFinish">
+            <img class="before" src="landing-assets/heart-nebula-preview.jpg" alt="Faint unedited Heart Nebula IC 1805 capture before AstroFinish">
             <span class="divider" aria-hidden="true"></span>
             <span class="compare-label left">Before</span>
             <span class="compare-label right">After</span>
