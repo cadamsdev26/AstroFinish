@@ -34,12 +34,12 @@ body {
 .sky::before {
   left:calc(50% - min(25vw,330px) - max(41vw,420px));
   width:max(82vw,840px);
-  background:url("../landing-assets/home-m42-preview.jpg") 50% calc(50% + 22vh) / 100% auto no-repeat;
+  background:url("../landing-assets/home-m42-preview.jpg") 50% calc(50% + max(22vh, min(15vw, 270px))) / 100% auto no-repeat;
   filter:saturate(1.42);
   mask-image:linear-gradient(90deg,transparent,#000 14%,#000 69%,transparent);
 }
 .sky::after {
-  background:linear-gradient(180deg,#03081062 0%,#060b15ad 35%,#06112442 58%,transparent 75%,#02060dd9),
+  background:linear-gradient(180deg,#03081062 0%,#060b15ad 35%,#060e1a90 55%,#050c1740 66%,transparent 78%,#02060dd9),
              linear-gradient(95deg,#04091330,transparent 42%,#060d19ab 64%,#060b14aa);
 }
 h1,h2,p,ul { margin:0 }
@@ -67,16 +67,16 @@ button:disabled { opacity:.47;cursor:default }
 .back:hover {color:var(--ink)}
 .back:hover svg { transform:translateX(-3px) }
 main { flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(450px,48%);gap:6%;align-items:center;padding-block:36px 44px }
-.intro { align-self:start; padding-top:clamp(32px,7vh,110px); text-shadow:0 2px 22px #03081180 }
+.intro { align-self:start; padding-top:clamp(24px,5vh,92px); text-shadow:0 2px 22px #03081180 }
 .eyebrow { gap:10px; color:var(--blue); text-transform:uppercase; font:600 12px/1.2 var(--mono); letter-spacing:.16em }
-h1 { margin:23px 0; font-size:clamp(76px,7.5vw,111px); font-weight:550;letter-spacing:-.07em; line-height:.99 }
+h1 { margin:23px 0; font-size:clamp(76px,7.5vw,111px); font-weight:550;letter-spacing:-.059em; line-height:.99 }
 h1 span {
   display:block;width:fit-content; padding-right:.075em;padding-bottom:.05em;
   font-family:Georgia,'Times New Roman',serif; font-weight:400; font-style:italic;
   background:linear-gradient(110deg,#eefbff 6%,#a7deff 60%,#86baff);background-clip:text;color:transparent;
   text-shadow:none;letter-spacing:-.052em;
 }
-.intro p {font-size:clamp(17px,1.35vw,20px);letter-spacing:-.015em;line-height:1.58;max-width:425px;color:#d2deed;text-wrap:pretty}
+.intro p {font-size:clamp(17px,1.35vw,20px);letter-spacing:-.015em;line-height:1.58;max-width:420px;color:#e0e9f5;text-wrap:pretty;text-shadow:0 1px 7px #020711,0 2px 23px #020711}
 footer {min-height:84px; padding-block:22px 32px;color:#acbcd0;font-size:14px}
 .caption { gap:13px; font-size:13px;letter-spacing:.025em; color:#ccdaec }
 .caption span:first-of-type { font:14px var(--mono);color:#e4f4ff; letter-spacing:.065em }
@@ -224,7 +224,14 @@ textarea {height:85px;resize:vertical}
 .next-up {padding-left:18px;text-align:left;color:var(--soft);font-size:14px}
 .next-up li {margin-top:9px}
 .next-up li::marker {color:var(--blue)}
-@media (max-height:800px) and (min-width:901px) {
+@media (max-height:940px) and (min-width:901px) {
+  .nav {padding:26px 0}
+  main {padding-block:16px 26px}
+  h1 {font-size:clamp(72px,7.4vw,101px);margin:19px 0}
+  .intro p {font-size:18px}
+  footer {min-height:66px;padding-block:14px 22px}
+}
+@media (max-height:840px) and (min-width:901px) {
   .nav {padding:20px 0}
   main {padding-block:10px 22px}
   .intro {padding-top:22px}
@@ -244,12 +251,13 @@ textarea {height:85px;resize:vertical}
 }
 @media (max-width:900px) {
   .wrap {width:min(90%,590px)}
-  .nav {padding-block:23px}
-  main {grid-template-columns:100%;gap:34px;align-content:center; padding:24px 0 32px}
+  .nav {padding-block:19px}
+  main {grid-template-columns:100%;gap:28px;align-content:center; padding:16px 0 22px}
   .intro {padding:0}
-  .sky {position:absolute; height:900px;mask-image:linear-gradient(#000 65%,transparent)}
-  .sky::before {width:870px;left:calc(85% - 435px);background-position:50% calc(50% - 245px)}
-  .sky::after {background:linear-gradient(90deg,#040810f7 0%,#06101bae 38%,transparent 100%),linear-gradient(180deg,#03081292,#060e1826 22%,#060a11e6 54%)}
+  h1 span {filter:drop-shadow(0 2px 8px #040711aa)}
+  .sky {position:absolute; height:min(900px,100svh);mask-image:linear-gradient(#000 65%,transparent)}
+  .sky::before {width:870px;left:calc(85% - 435px);background-position:50% calc(190px - 773px)}
+  .sky::after {background:linear-gradient(90deg,#040810f7 0%,#06101bae 48%,transparent 100%),linear-gradient(180deg,#03081292,#060e1826 22%,#060a11e6 54%)}
   h1 {font-size:clamp(44px,9.8vw,76px);margin:13px 0 14px}
   h1 span {display:inline-block}
   .intro p {max-width:430px;font-size:16px;text-shadow:0 1px 6px #030915,0 0 15px #030915}
@@ -261,9 +269,9 @@ textarea {height:85px;resize:vertical}
   .brand {font-size:19px;gap:9px}
   .brand img {width:33px;height:33px;border-radius:9px}
   .back {gap:6px;font-size:13px}
-  .sky::before {width:520px;left:calc(92% - 260px);background-position:50% calc(50% - 315px)}
-  .sky::after {background:linear-gradient(90deg,#060a11ce,transparent),linear-gradient(180deg,#0307125c,#07122244 15%,#060a11ed 35%)}
-  main {align-content:start;gap:24px;padding:25px 0 22px}
+  .sky::before {width:520px;left:calc(95% - 260px);background-position:50% calc(134px - 462px)}
+  .sky::after {background:linear-gradient(90deg,#060a11e8,#060a1159 75%,transparent),linear-gradient(180deg,#0307125c,#07122244 15%,#060a11ed 35%)}
+  main {align-content:start;gap:22px;padding:18px 0 18px}
   .intro {padding:0 4px}
   .eyebrow {font-size:10.5px;letter-spacing:.135em;gap:7px}
   .eyebrow svg {width:14px}
@@ -282,6 +290,7 @@ textarea {height:85px;resize:vertical}
   .choose {font-size:15px;min-height:46px;padding:11px 23px}
   .privacy {gap:10px;margin:19px 0 17px}
   .privacy p,.consent,.lead,.chip,.help {font-size:13px}
+  .chip {min-height:42px}
   .privacy strong {font-size:14px}
   summary {gap:10px;padding:15px 0}
   .help p {margin-left:0}
@@ -289,13 +298,14 @@ textarea {height:85px;resize:vertical}
   .thumb {width:38px;height:45px}
   .field-grid {grid-template-columns:1fr}
   .stat b,.state {font-size:12px}
-  footer {padding:0 3px max(18px, env(safe-area-inset-bottom))}
+  footer {min-height:44px;padding:0 3px max(17px, env(safe-area-inset-bottom))}
   .caption {gap:7px;font-size:12px}
   .caption span:first-of-type {font-size:12px}
   .caption svg {width:16px}
   .line {width:13px}
   footer nav {gap:15px}
 }
+@media (pointer:coarse) { .chip {min-height:44px} }
 @media (max-width:370px) {
   .wrap {width:calc(100% - 24px)}
   .step i,.caption svg,#setupNote {display:none}

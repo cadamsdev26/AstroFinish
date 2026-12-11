@@ -199,10 +199,6 @@
     const input = document.querySelector(`#${groupId} input[value="${CSS.escape(value)}"]`);
     if (!input || input.checked) return;
     input.checked = true;
-    const label = input.closest('.chip');
-    label.classList.remove('detected');
-    void label.offsetWidth;
-    label.classList.add('detected');
     if (badgeId) $(badgeId).classList.add('show');
   }
 
@@ -425,11 +421,6 @@
 
   // ---------------- service health ----------------
   async function checkService() {
-    if (!API) {
-      showBanner('The direct uploader is still being switched on. Until then, share a Google Drive, Dropbox, or iCloud link to your file on the <a href="../feedback/">feedback page</a>.');
-      refreshSummary();
-      return;
-    }
     $('reconnect').disabled = true;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 12000);
@@ -658,6 +649,7 @@
     const sent = sentBytes();
     const frac = run.totalBytes ? sent / run.totalBytes : 0;
     const pct = Math.min(99, Math.floor(frac * 100));
+    $('transferProgress').value = pct;
     setRing(frac);
     $('ringPct').innerHTML = `${pct}<small>%</small>`;
     $('statSent').textContent = formatBytes(sent);
@@ -711,6 +703,7 @@
   function showPanel(state) {
     panel.className = `panel show ${state}`;
 
+    $('transferProgress').hidden = !['uploading','finishing'].includes(state);
     $('cancelButton').hidden = state !== 'uploading';
     $('retryButton').hidden = state !== 'failed';
     $('editButton').hidden = state !== 'failed';
@@ -757,19 +750,16 @@
     };
   }
 
-  function shake(card) {
-    card.classList.remove('shake');
-    void card.offsetWidth;
-    card.classList.add('shake');
+  function focusError(card) {
     card.querySelector('input')?.focus({ preventScroll: true });
     card.scrollIntoView({ block: 'center' });
   }
 
   function validate(meta) {
-    if (!validEntries().length) { showFilesError('Add at least one file to upload.'); shake($('filesCard')); return false; }
-    if (totalBytes() > limits.maxTotalBytes) { showFilesError(`Together these are over the ${formatBytes(limits.maxTotalBytes)} limit. Remove a file or send it separately.`); shake($('filesCard')); return false; }
-    if (!meta.issueTypes.length) { $('issueError').classList.add('show'); shake($('issueCard')); return false; }
-    if (meta.contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(meta.contactEmail)) { $('emailError').classList.add('show'); shake($('contactCard')); return false; }
+    if (!validEntries().length) { showFilesError('Add at least one file to upload.'); focusError($('filesCard')); return false; }
+    if (totalBytes() > limits.maxTotalBytes) { showFilesError(`Together these are over the ${formatBytes(limits.maxTotalBytes)} limit. Remove a file or send it separately.`); focusError($('filesCard')); return false; }
+    if (!meta.issueTypes.length) { $('issueError').classList.add('show'); focusError($('issueCard')); return false; }
+    if (meta.contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(meta.contactEmail)) { $('emailError').classList.add('show'); focusError($('contactCard')); return false; }
     return true;
   }
 
@@ -780,11 +770,7 @@
     run.active = true;
     submitButton.disabled = true;
     const uploadEntries = validEntries();
-    // Let header reads finish so their details travel with the submission.
     form.hidden = true;
-    await Promise.all(uploadEntries.map((e) => e.headerDone).filter(Boolean));
-    meta = collectForm();
-    lastMeta = meta;
 
     Object.assign(run, {
       active: true,
@@ -799,7 +785,8 @@
 
     buildProgressList(uploadEntries);
     $('panelTitle').textContent = 'Uploading your files…';
-    $('panelLead').textContent = 'Big FITS files go up in small pieces, so a dropped connection only re-sends one piece.';
+    $('panelLead').textContent = 'If the connection drops, AstroFinish retries the affected parts automatically.';
+    $('transferProgress').value = 0;
     $('ringSub').textContent = 'Preparing';
     $('ringPct').innerHTML = '0<small>%</small>';
     $('statSent').textContent = '0 MB';
@@ -814,6 +801,11 @@
     run.timer = setInterval(tickSpeed, 700);
 
     try {
+      // Display progress immediately even if mobile storage is still reading a header.
+      await Promise.all(uploadEntries.map(e => e.headerDone).filter(Boolean));
+      if (run.cancelled) return;
+      meta = collectForm();
+      lastMeta = meta;
       const init = await withRetry(() => apiJson('/api/submissions/init', {
         ...meta,
         files: uploadEntries.map((e) => ({
@@ -832,9 +824,10 @@
       if (run.cancelled) return;
 
       showPanel('finishing');
+      $('transferProgress').value = 99;
       $('ringSub').textContent = 'Finishing';
-      $('panelTitle').textContent = 'Putting the pieces together…';
-      $('panelLead').textContent = 'Almost there. Reassembling your file on the server.';
+      $('panelTitle').textContent = 'Checking your files…';
+      $('panelLead').textContent = 'Confirming that every file arrived in full.';
       $('ringPct').innerHTML = '99<small>%</small>';
       $('statEta').textContent = 'a moment';
       setRing(0.995);
@@ -869,7 +862,7 @@
       info.bar.style.width = '100%';
     });
     showPanel('success');
-    $('panelTitle').textContent = 'Got it. Thank you!';
+    $('panelTitle').textContent = 'Files received. Thank you!';
     $('panelLead').textContent = `${uploadEntries.length} ${uploadEntries.length === 1 ? 'file' : 'files'} (${formatBytes(run.totalBytes)}) landed safely in private storage.`;
     $('receiptId').textContent = result.submissionId;
     const next = $('nextUp');
