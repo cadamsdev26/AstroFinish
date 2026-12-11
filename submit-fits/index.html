@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#020408">
+  <meta name="theme-color" content="#090b0e">
   <title>Send a FITS file · AstroFinish Support</title>
   <meta name="description" content="Upload a FITS file, ZIP session, or screenshot that isn't working right in AstroFinish. Large files up to 2 GB upload straight from your phone or computer so Cody can investigate.">
   <link rel="canonical" href="https://astrofinish.com/submit-fits/">
@@ -17,33 +17,22 @@
   <meta property="og:description" content="A capture won't import, stretches strangely, or comes out the wrong color? Upload the original FITS file and Cody can investigate.">
   <meta property="og:image" content="https://astrofinish.com/landing-assets/app-icon.png">
   <link rel="preload" as="image" href="../landing-assets/home-m42-preview.jpg">
-  <link rel="stylesheet" href="upload.css?v=2">
-  <script src="upload.js?v=2" defer></script>
+  <link rel="stylesheet" href="upload.css?v=3">
+  <script src="upload.js?v=3" defer></script>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#8fd8ea"/>
-        <stop offset="0.6" stop-color="#e7f7fb"/>
-        <stop offset="1" stop-color="#73a9ff"/>
-      </linearGradient>
-    </defs>
-  </svg>
-
-
-  <div class="sky" aria-hidden="true"></div>
-  <header class="wrap nav">
+  <header class="nav">
     <a class="brand" href="../"><img src="../favicon-192x192.png" width="40" height="40" alt="">AstroFinish</a>
     <a class="back" href="../"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Back to site</a>
   </header>
-  <main class="wrap">
-    <section class="intro">
-      <div class="eyebrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 0C13.5 9 15 10.5 24 12 15 13.5 13.5 15 12 24 10.5 15 9 13.5 0 12 9 10.5 10.5 9 12 0Z"/></svg> AstroFinish support</div>
-      <h1>Send a <span>FITS file.</span></h1>
-      <p>Capture won’t open or the colors look off? Send me the original so I can investigate.</p>
-    </section>
-
+  <main>
+    <div class="sky">
+      <img class="orion" src="../landing-assets/home-m42-preview.jpg" alt="" width="941" height="1672" fetchpriority="high">
+      <button class="caption" type="button" id="viewOrion" aria-haspopup="dialog" aria-label="View Orion Nebula, M42, full frame">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></svg>
+        Orion Nebula <span>M42</span>
+      </button>
+    </div>
     <div class="workspace">
       <form id="submitForm" novalidate>
         <div class="sr-only" aria-hidden="true"><label>Leave blank<input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off"></label></div>
@@ -53,20 +42,17 @@
         </div>
         <noscript>Turn on JavaScript to send files or <a href="../feedback/">use the feedback page</a>.</noscript>
         <section id="filesCard" aria-labelledby="filesHeading">
-          <div class="card-head">
-            <h2 id="filesHeading" tabindex="-1">Add your files</h2>
-            <span class="step">Step 1 of 2 <i></i></span>
-          </div>
-          <input type="file" id="fileInput" class="sr-only" multiple aria-label="Choose files" aria-describedby="dzSub">
+          <h1 id="filesHeading" tabindex="-1">Send a FITS file</h1>
+          <p class="intro">If a capture won’t open or looks off in AstroFinish, send me the original and I’ll take a look.</p>
+          <input type="file" id="fileInput" class="sr-only" multiple aria-label="Choose files" aria-describedby="formats dzSub">
           <label for="fileInput" id="dropzone" class="dropzone">
-            <span class="art" aria-hidden="true">
-              <span class="print first"></span><span class="print middle"></span>
-              <span class="print last"><span>FITS</span></span>
-              <svg class="spark" viewBox="0 0 160 95" fill="currentColor"><path d="M14 40q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8M119 3q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7M145 55q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6"/><circle cx="31" cy="21" r="1.5"/><circle cx="139" cy="28" r="1.8"/><circle cx="24" cy="72" r="1.3"/></svg>
-            </span>
+            <svg class="upload-symbol" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" aria-hidden="true">
+              <path d="M6 30v6a5 5 0 0 0 5 5h26a5 5 0 0 0 5-5v-6"/>
+              <path class="arrow" d="M24 30V6M14 16 24 6l10 10"/>
+            </svg>
             <strong id="dzTitle">Drop files here</strong>
-            <span class="formats">FITS files, ZIP sessions or screenshots</span>
-            <span class="choose"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span id="chooseText">Choose files</span></span>
+            <span class="formats" id="formats">FITS files, ZIP archives or screenshots</span>
+            <span class="choose"><svg viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg><span id="chooseText">Choose files</span></span>
             <span class="limits" id="dzSub">Up to 10 files · 2 GB each · 4 GB total</span>
           </label>
           <ul class="file-list" id="fileList" aria-live="polite"></ul>
@@ -75,23 +61,21 @@
           <button type="button" class="primary" id="continueButton" hidden>Continue <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
           <div class="privacy">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
-            <div><strong>Private by default</strong>
-              <p>Only Cody reviews your files. Uploads expire after 60 days.</p>
-            </div>
+            <p>Only Cody reviews your files. Uploads expire after 60 days.</p>
           </div>
           <details class="help">
-            <summary><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2l-1.5 1.3V14m0 2.5v.1"/></svg> Which files should I send?</summary>
-            <p>The original, unedited FITS file helps most. Add a screenshot to show what you saw, or zip a whole session. You can send a broken file even if its header won’t open.</p>
+            <summary>Which files should I send?</summary>
+            <p>Start with the unedited FITS file, even if it won’t open. A screenshot helps me see what you saw. For a whole session, send a ZIP.</p>
             <p>Accepted formats include FITS, FIT and FTS (also gzip), ZIP, XISF, TIFF, DNG, PNG, JPEG and WebP.</p>
           </details>
         </section>
         <section id="detailsCard" hidden aria-labelledby="issueHeading">
           <div class="card-head">
             <button type="button" class="back" id="editFiles"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span id="fileCountTag">Edit files</span></button>
-            <span class="step">Step 2 of 2 <i></i></span>
+            <span class="step">Step 2 of 2</span>
           </div>
           <div id="issueCard">
-            <h2 id="issueHeading" tabindex="-1">What went wrong?</h2>
+            <h1 id="issueHeading" tabindex="-1">What went wrong?</h1>
             <p class="hint">Choose all that apply.</p>
             <div class="chips" id="issueChips" role="group" aria-labelledby="issueHeading">
               <label class="chip"><input type="checkbox" name="issue" value="Won't import / error message"><span>Won’t import</span></label>
@@ -114,7 +98,7 @@
           <details id="setupCard">
             <summary><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span>Capture &amp; device details</span><span class="opt" id="setupNote">Optional</span></summary>
             <div class="setup">
-              <span class="sub-label">Telescope or camera <span class="auto-badge" id="gearAuto">✦ From FITS header</span></span>
+              <span class="sub-label">Telescope or camera <span class="auto-badge" id="gearAuto">From FITS header</span></span>
               <div class="chips" id="gearChips">
                 <label class="chip"><input type="checkbox" name="gear" value="DWARF 3"><span>DWARF 3</span></label>
                 <label class="chip"><input type="checkbox" name="gear" value="DWARF II"><span>DWARF II</span></label>
@@ -129,7 +113,7 @@
               </div>
 
               <div class="sub-block">
-                <span class="sub-label">Where you use AstroFinish <span class="auto-badge" id="deviceAuto">✦ Detected</span></span>
+                <span class="sub-label">Where you use AstroFinish <span class="auto-badge" id="deviceAuto">Detected</span></span>
                 <div class="chips" id="deviceChips">
                   <label class="chip"><input type="checkbox" name="device" value="iPhone"><span>iPhone</span></label>
                   <label class="chip"><input type="checkbox" name="device" value="iPad"><span>iPad</span></label>
@@ -167,7 +151,6 @@
         <svg viewBox="0 0 172 172">
           <circle class="ring-track" cx="86" cy="86" r="76"/>
           <circle class="ring-bar" id="ringBar" cx="86" cy="86" r="76" stroke-dasharray="477.5" stroke-dashoffset="477.5"/>
-          <g class="ring-orbit"><circle cx="86" cy="10" r="3" fill="#e7f7fb"/></g>
         </svg>
         <div class="ring-label">
           <span class="ring-pct" id="ringPct">0<small>%</small></span>
@@ -180,7 +163,7 @@
         <path d="M28 47.5 40.5 60 64 34"/>
       </svg>
 
-      <h2 role="status" id="panelTitle">Uploading your files…</h2>
+      <h1 role="status" id="panelTitle">Uploading your files…</h1>
       <p class="lead" id="panelLead">Keep this tab open while your files upload.</p>
 
       <div class="stats">
@@ -209,9 +192,16 @@
 
     </div>
   </main>
-  <footer class="wrap">
-    <div class="caption"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1"/><path d="M2 12h5m10 0h5M12 2v5m0 10v5"/></svg><span>M42</span><span class="line"></span>Orion Nebula</div>
+  <footer>
     <nav aria-label="Support"><a href="../feedback/">Feedback</a><a href="../#support">Privacy</a></nav>
   </footer>
+  <dialog id="orionViewer" aria-label="Orion Nebula, M42">
+    <form method="dialog">
+      <button type="submit" aria-label="Close photo" autofocus>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </form>
+    <img src="../landing-assets/home-m42-preview.jpg" alt="The Orion Nebula (M42) with a bright core surrounded by blue and copper clouds in a field of stars.">
+  </dialog>
 </body>
 </html>

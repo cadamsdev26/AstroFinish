@@ -26,6 +26,13 @@
   let entries = []; // { id, file, ext, kind, header, headerState, error, thumbUrl, headerDone }
   let nextId = 1;
 
+  // The full frame opens in place, keeping the current submission intact.
+  const viewer = $('orionViewer');
+  $('viewOrion').addEventListener('click', () => viewer.showModal());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+
   // ---------------- helpers ----------------
   function formatBytes(bytes) {
     if (!Number.isFinite(bytes) || bytes <= 0) return '0 MB';
@@ -349,7 +356,8 @@
       : `<strong>${formatBytes(total)}</strong> total`;
     dropzone.classList.toggle('compact', entries.length > 0);
     $('chooseText').textContent = entries.length ? 'Add more files' : 'Choose files';
-    $('dzTitle').textContent = matchMedia('(pointer: coarse)').matches ? 'Select your files' : 'Drop files here';
+    fileInput.setAttribute('aria-label', $('chooseText').textContent);
+    $('dzTitle').textContent = matchMedia('(pointer: coarse)').matches ? 'Add a capture' : 'Drop files here';
     const invalid = entries.length !== valid.length;
     const allowed = valid.length > 0 && !over && !invalid;
     $('fileCountTag').textContent = 'Edit files (' + valid.length + ')';
