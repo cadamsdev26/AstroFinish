@@ -813,6 +813,29 @@
       padding: clamp(28px, 5vw, 52px);
     }
 
+    .fits-help {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: 1px solid rgba(143, 216, 234, 0.24);
+      border-radius: 18px;
+      background: rgba(143, 216, 234, 0.06);
+      transition: border-color 220ms var(--ease), background 220ms var(--ease), transform 220ms var(--ease);
+    }
+
+    .fits-help:hover {
+      border-color: rgba(143, 216, 234, 0.5);
+      background: rgba(143, 216, 234, 0.11);
+      transform: translateY(-1px);
+    }
+
+    .fits-help strong { display: block; font-size: 0.92rem; }
+    .fits-help span span { display: block; color: rgba(243, 246, 248, 0.68); font-size: 0.82rem; font-weight: 600; }
+    .fits-help .arrow { flex: none; color: var(--ice); font-weight: 900; font-size: 1.1rem; }
+
     .workflow-steps {
       display: grid;
       gap: 12px;
@@ -1216,6 +1239,11 @@
       }
     }
 
+    .nav-links a[href="submit-fits/"] { color: var(--ice); }
+    @media (max-width: 1120px) {
+      .nav-links a[href="submit-fits/"] { display: none; }
+    }
+
     @media (max-width: 980px) {
       .hero,
       .split-section,
@@ -1418,6 +1446,7 @@
         <a href="#compatibility">Devices &amp; Gear</a>
         <a href="#faq">FAQ</a>
         <a href="feedback/">Feedback</a>
+        <a href="submit-fits/">Send FITS</a>
         <a class="mobile-keep" href="#download">Download</a>
       </div>
     </nav>
@@ -1553,6 +1582,11 @@
               <span><strong>Continue in the full editor</strong><span>Move straight into full-resolution editing with Looks, Nebula Palettes, Color Mixer, Subject Denoise, Star Reduction, Crop, and local export.</span></span>
             </div>
           </div>
+
+          <a class="fits-help" href="submit-fits/">
+            <span><strong>Trouble opening a FITS file?</strong><span>Send your original file for troubleshooting. Up to 2 GB per file.</span></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
         </div>
 
         <div class="split-card shot-panel">
@@ -1785,9 +1819,9 @@
           <h2>Local-first by design.</h2>
           <p>AstroFinish is built for editing astronomy images on your iPhone, iPad, or Android device. The app does not require an account, does not include advertising or analytics SDKs, and does not upload your photos to AstroFinish servers.</p>
           <div class="policy-meta" aria-label="Privacy summary">
-            <span class="trust-chip">Last updated November 23, 2026</span>
+            <span class="trust-chip">Last updated December 11, 2026</span>
             <span class="trust-chip">No tracking</span>
-            <span class="trust-chip">No collected data</span>
+            <span class="trust-chip">No in-app data collection</span>
           </div>
         </div>
 
@@ -1824,6 +1858,8 @@
 
           <article id="support" class="policy-card">
             <h3>Privacy choices and support</h3>
+            <p>You can choose to <a href="submit-fits/">send a file for troubleshooting</a> on this website. When you press Send, your files, capture details, notes and optional email go to private Cloudflare R2 storage for Cody to investigate. FITS headers can include your name, location and observation time. Review your files before sharing.</p>
+            <p>Uploads are set to expire after 60 days. If you opt in, Cody may keep a private copy of the file for future tests. For an earlier deletion request, include your submission ID on the feedback page.</p>
             <p>You can manage Photos and storage access in your iOS, iPadOS, or Android Settings app. You can remove local AstroFinish data by deleting the app from your device. For app support, bug reports, or privacy questions, use the <a href="feedback/">AstroFinish feedback page</a> or the support contact provided on the App Store or Google Play listing.</p>
           </article>
 
@@ -1856,6 +1892,7 @@
       <span>AstroFinish by Cody Adams · iPhone, iPad &amp; Android</span>
       <div class="footer-links" aria-label="Footer navigation">
         <a href="feedback/">Feedback</a>
+        <a href="submit-fits/">Send a FITS file</a>
         <a href="#faq">FAQ</a>
         <a href="#privacy">Privacy Policy</a>
         <a href="#support">Support</a>
