@@ -8,8 +8,8 @@
   --edge:#ffffff24;
   --warm:#ffb29a;
   --gutter:clamp(32px,4vw,82px);
-  --form-width:clamp(410px,36vw,510px);
-  --form-margin:clamp(var(--gutter),calc(25vw - var(--form-width) / 2),18vw);
+  --title-top:clamp(168px,26svh,368px);
+  --core:calc(var(--title-top) * .47);
 }
 * { box-sizing:border-box }
 [hidden] { display:none !important }
@@ -41,40 +41,41 @@ button:disabled { opacity:.47;cursor:default }
   display:flex;align-items:center;
 }
 .nav,.card-head,.totals,.receipt { justify-content:space-between }
-.nav { padding:clamp(22px,4vh,46px) var(--gutter);position:relative;z-index:1 }
+.nav {
+  position:absolute;inset:0 0 auto;z-index:1;
+  padding:max(clamp(18px,3.2vh,40px),env(safe-area-inset-top)) var(--gutter) 0;
+  text-shadow:0 1px 6px #000;
+}
 .brand { gap:11px;font-size:20px;font-weight:700;letter-spacing:-.04em }
 .brand img { width:38px;height:38px;border-radius:11px;box-shadow:0 0 0 1px #ffffff38 }
 .back { gap:8px;color:#ccd0d6;font-size:14px;font-weight:500;min-height:40px }
 .back svg { width:17px;transition:transform .2s }
 .back:hover { color:var(--ink) }
 .back:hover svg { transform:translateX(-3px) }
-footer { padding:16px var(--gutter) clamp(20px,3vh,34px);font-size:14px;color:var(--soft) }
-footer nav { justify-content:flex-end;gap:28px }
-footer a,.caption { padding-block:11px }
+footer {
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:18px var(--gutter) max(16px,env(safe-area-inset-bottom));font-size:14px;color:var(--soft);
+}
+footer nav {gap:26px}
+footer a,.caption {padding-block:11px}
 
-/* The image has its own half of the screen. Keep the core clear of the form. */
-main { flex:1;display:flex;align-items:center;justify-content:flex-end;padding:24px 0 }
+/* Rotate the portrait capture for a wide field of stars. Leave the viewer uncropped. */
+main {flex:1;position:relative;padding-top:var(--title-top)}
 .sky {
-  position:fixed;
-  inset:0 auto 0 0;
-  z-index:0;pointer-events:none;
-  width:min(59vw,calc(100vw - var(--form-width) - var(--form-margin) + 4vw));
-  overflow:hidden;
+  --field:max(100vw,108svh);
+  position:absolute;inset:0 0 auto;overflow:hidden;pointer-events:none;
+  height:min(68svh,calc(var(--core) + var(--field) * .28));
 }
 .orion {
-  display:block;width:100%;height:100%;
-  object-fit:cover;object-position:50% 53%;
+  position:absolute;top:var(--core);left:50%;
+  width:auto;height:var(--field);transform:translate(-50%,-50%) rotate(-90deg);
 }
 .sky::after {
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to right,transparent 56%,var(--canvas) 100%),
-             linear-gradient(to bottom,#03040666,transparent 20% 76%,#050609b3);
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,#02050830,transparent var(--core),
+    #090b0eb8 var(--title-top),#090b0ed9 min(88%,var(--title-top) + 110px),var(--canvas));
 }
-.caption {
-  pointer-events:auto;
-  position:absolute;z-index:1;bottom:clamp(20px,3vh,34px);left:var(--gutter);
-  gap:12px;font-size:14px;font-weight:500;color:#f6f6f7;
-}
+.caption {gap:10px;font-size:14px;font-weight:500;color:#d2d5da}
 .caption span { color:#b2b7be;font-weight:400 }
 .caption span::before { content:"";display:inline-block;width:1px;height:.9em;background:#ffffff54;vertical-align:-.08em;margin-right:12px }
 .caption svg { transition:transform .2s }
@@ -95,17 +96,19 @@ dialog button {
 dialog button:hover { background:#282d32 }
 
 /* File picker */
-.workspace { position:relative;width:var(--form-width);margin-right:var(--form-margin);min-width:0 }
+.workspace {position:relative;width:min(600px,100% - 2 * var(--gutter));margin-inline:auto}
 #submitForm { scroll-margin-block-start:22px }
-h1 { font-size:clamp(42px,3.55vw,54px);line-height:1.1;font-weight:650;letter-spacing:-.05em;text-wrap:balance }
+h1 {font-size:clamp(44px,4.1vw,58px);line-height:1.1;font-weight:650;letter-spacing:-.05em;text-wrap:balance}
+#filesHeading,.intro {text-align:center;text-shadow:0 2px 14px #0007}
 .intro {
-  margin:15px 0 32px;max-width:46ch;line-height:1.6;
-  color:#bdc1c9;font-size:clamp(16px,1.17vw,18px);letter-spacing:-.01em;text-wrap:pretty;
+  margin:14px auto 28px;max-width:48ch;line-height:1.5;
+  color:#d2d6de;font-size:clamp(16px,1.2vw,18px);letter-spacing:-.01em;text-wrap:balance;
 }
 .dropzone {
   position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-height:clamp(290px,35vh,348px);padding:32px 12px 28px;text-align:center;
-  background:#11151a;border:1px solid #ffffff24;border-radius:16px;
+  min-height:clamp(280px,33svh,348px);padding:28px 12px 24px;text-align:center;
+  background:#141a20c7;border:1px solid #ffffff2e;border-radius:18px;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   transition:background-color .2s,border-color .2s;
 }
 /* Four corner marks echo the framing guides in a camera viewfinder. */
@@ -132,16 +135,20 @@ h1 { font-size:clamp(42px,3.55vw,54px);line-height:1.1;font-weight:650;letter-sp
 .choose svg { display:none }
 .dropzone:hover .choose,.primary:hover:not(:disabled) { background:#b5e9f3 }
 .limits { color:var(--soft);font-size:13px;margin-top:16px;font-variant-numeric:tabular-nums }
-.privacy { display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--soft);margin:20px 0 24px }
+.privacy { display:flex;justify-content:center;align-items:flex-start;gap:9px;font-size:14px;color:var(--soft);margin:19px 0 6px }
 .privacy svg,summary svg { flex:none;width:17px }
-.privacy p { text-wrap:pretty }
+.privacy p { text-wrap:balance;text-align:center }
 details { border-top:1px solid var(--edge);font-size:14px }
 summary { gap:10px;list-style:none;padding:18px 0;font-size:15px;font-weight:500 }
 summary::-webkit-details-marker { display:none }
 summary::after { content:"";width:7px;height:7px;border:solid var(--soft);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 5px 4px auto;flex:none }
 details[open] summary::after { transform:rotate(225deg);margin-bottom:-2px }
 summary:hover { color:var(--accent) }
-.help p { color:#bcc1c9;line-height:1.6;margin:0 0 12px }
+.help {border:0}
+.help summary {justify-content:center;width:fit-content;margin-inline:auto;padding:12px 0;color:#d5d9df;font-size:14px}
+.help summary::after {margin-inline:2px}
+.help summary:hover {color:var(--accent)}
+.help p {max-width:56ch;color:#bcc1c9;line-height:1.6;margin:4px auto 12px;text-wrap:pretty}
 .primary:not(.ghost) { width:100%;margin-top:22px }
 .compact { min-height:56px;padding:5px;border-radius:11px }
 .compact :is(.upload-symbol,.formats,.limits,#dzTitle) { display:none }
@@ -226,54 +233,40 @@ textarea {height:85px;resize:vertical}
 .next-up {padding-left:18px;text-align:left;color:var(--soft);font-size:14px}
 .next-up li {margin-top:9px}
 .next-up li::marker {color:var(--accent)}
-@media (min-width:901px) and (max-height:800px) {
-  .nav {padding-block:16px}
-  main {padding-block:12px}
-  .intro {margin:12px 0 24px}
+@media (min-width:601px) and (max-height:800px) {
+  :root {--title-top:clamp(130px,23svh,184px)}
+  .nav {padding-top:max(16px,env(safe-area-inset-top))}
+  h1 {font-size:clamp(42px,4vw,50px)}
+  .intro {margin:12px auto 24px;font-size:16px}
   .dropzone:not(.compact) {min-height:258px;padding-block:24px 20px}
   .upload-symbol {height:36px;width:36px;margin-bottom:13px}
   .formats {margin-bottom:19px}
-  .privacy {margin:17px 0 20px}
-  footer {padding-block:8px 14px}
-  .caption {bottom:14px}
+  .privacy {margin-top:17px}
+  footer {padding-block:10px max(12px,env(safe-area-inset-bottom))}
 }
 @media (max-width:900px) {
-  :root {--gutter:clamp(22px,5vw,42px);--sky-height:clamp(238px,32svh,390px)}
-  .nav {position:absolute;width:100%;padding-block:max(18px,env(safe-area-inset-top)) 12px}
-  main {display:block;padding:0}
-  .sky {position:relative;width:100%;height:var(--sky-height);z-index:0}
-  .orion {object-position:50% 52%}
-  .sky::after {
-    background:linear-gradient(180deg,#000a,transparent 32% 55%,var(--canvas)),
-               linear-gradient(90deg,#0005,transparent 44%);
-  }
-  .caption {bottom:12px;font-size:13px;gap:9px}
-  .caption span::before {margin-right:9px}
-  .caption svg {width:16px}
-  .back {color:#fff;text-shadow:0 1px 5px #000}
-  .workspace {width:min(calc(100% - 2 * var(--gutter)),532px);margin:12px auto 0}
-  .intro {margin:12px 0 24px;max-width:none}
-  footer nav {justify-content:center}
-  footer {padding-block:22px max(18px,env(safe-area-inset-bottom))}
+  :root {--gutter:clamp(22px,5vw,42px)}
+  .back {color:#fff}
 }
 @media (max-width:600px) {
-  :root {--sky-height:clamp(198px,29svh,288px)}
+  :root {--title-top:clamp(150px,26svh,280px);--core:calc(var(--title-top) * .52)}
   .brand {gap:9px;font-size:18px}
   .brand img {width:32px;height:32px;border-radius:9px}
   .back {font-size:13px;gap:6px}
-  .orion {object-position:50% 51%}
-  .caption {font-size:12px;bottom:4px}
-  .workspace {margin-top:8px}
-  h1 {font-size:clamp(32px,9vw,42px)}
-  .intro {font-size:16px;line-height:1.5;margin:12px 0 22px}
+  .sky {height:calc(var(--title-top) + 155px)}
+  .orion {width:100%;height:100%;object-fit:cover;object-position:50% 68%;transform:none;inset:0}
+  .sky::after {background:linear-gradient(#000a,transparent var(--core),#090b0ec9 var(--title-top),var(--canvas))}
+  h1 {font-size:clamp(32px,9.5vw,42px)}
+  .intro {font-size:16px;margin:12px auto 22px}
   .dropzone:not(.compact) {min-height:244px;padding:23px 6px}
   .upload-symbol {width:34px;height:34px;margin-bottom:13px}
   #dzTitle {font-size:19px}
   .formats {font-size:14px;margin:4px 0 18px}
   .limits {font-size:12px;margin-top:14px}
   .choose {padding:11px 23px;min-height:46px}
-  .privacy {font-size:13px;margin:16px 0 19px}
-  .help summary {padding-block:16px}
+  .privacy {font-size:13px;margin:16px auto 5px;gap:6px}
+  .privacy p {max-width:27ch;text-align:left}
+  .help summary {padding-block:13px}
   .file {gap:9px}
   .thumb {width:38px;height:45px}
   .field-grid {grid-template-columns:1fr}
@@ -281,7 +274,24 @@ textarea {height:85px;resize:vertical}
   .chip {font-size:13px}
   #setupCard summary {font-size:14px}
   .stat b,.state {font-size:12px}
-  footer {font-size:13px;padding-top:12px}
+  footer,.caption {font-size:13px}
+  footer {padding-top:20px}
+  footer nav {gap:18px}
+  .caption {gap:8px}
+  .caption span {display:none}
+  .caption svg {width:16px}
+}
+@media (max-height:480px) and (orientation:landscape) {
+  :root {--title-top:80px}
+  .nav {padding-top:8px}
+  .sky {height:215px}
+  .sky::after {background:linear-gradient(#090b0e44,#090b0ed4 42%,var(--canvas))}
+  h1 {font-size:34px}
+  .intro {margin:8px auto 14px}
+  .dropzone:not(.compact) {min-height:156px;padding:16px 6px}
+  .upload-symbol {display:none}
+  .formats {margin-bottom:12px}
+  .limits {margin-top:10px}
 }
 @media (pointer:coarse) { .chip {min-height:44px} }
 @media (max-width:370px) {
