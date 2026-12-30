@@ -3,7 +3,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
 // ---- Film grain, the same as in the app: light and dark specks on nothing, made once
-{
+(window.requestIdleCallback || (f => setTimeout(f, 200)))(() => {
   const side = 512, c = document.createElement('canvas'), g = c.getContext('2d');
   c.width = c.height = side;
   const d = g.createImageData(side, side);
@@ -16,7 +16,7 @@ const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
   }
   g.putImageData(d, 0, 0);
   c.toBlob(b => document.body.style.setProperty('--grain', `url(${URL.createObjectURL(b)}) 0 0 / ${side / 2}px`));
-}
+});
 
 // ---- First Light: the formula of the app's FirstLight.metal, drawn once and then left alone
 const SKY = `#version 300 es
@@ -53,7 +53,7 @@ void main() {
   float d = (from.y + slope * from.x + bend * from.x * from.x) / sqrt(1.0 + slope * slope), up = max(-d, 0.0), down = max(d, 0.0);
   ivec2 fine = ivec2(floor(at * 2.0));
   float noise = grain(fine, 1u) * 0.75 + grain(fine >> 1, 9u) * 0.45;
-  float near = exp(-pow(from.x / 0.75, 2.0));
+  float beside = from.x / 0.75, near = exp(-beside * beside);
   float reach = 0.52 * clamp(star.y / unit, 0.5, 1.0) * (0.80 + 0.20 * near) * mix(0.35, 1.0, rise);
   float t = 0.98 * exp(-pow(up / reach, 1.05)) * mix(0.30, 1.0, rise);
   t = sat(t + noise * 0.044 * (0.22 + 3.0 * t * sat(1.06 - t)));
@@ -81,28 +81,36 @@ void main() {
   color = vec4(pow(clamp(light, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
 }`;
 
-function firstLight(box) {
-  const canvas = box.querySelector('canvas'), gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' });
-  if (!gl) return;                                                    // the picture under the canvas stays
+function prepare(box, canvas) {
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' });
+  if (!gl) return null;
   const program = gl.createProgram();
   for (const [kind, text] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main() { gl_Position = vec4(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1, 0, 1); }'], [gl.FRAGMENT_SHADER, SKY]]) {
     const s = gl.createShader(kind); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(program, s);
   }
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
   gl.useProgram(program);
-  const at = n => gl.getUniformLocation(program, n), words = [...box.parentElement.querySelectorAll('[data-words]')].slice(0, 2);
+  const place = {};
+  return { gl, at: n => place[n] ??= gl.getUniformLocation(program, n) };
+}
+
+function firstLight(box) {
+  const canvas = box.querySelector('canvas'), still = () => { box.classList.remove('drawn'); box.classList.add('still'); };   // then the picture under the canvas shows
+  canvas.addEventListener('webglcontextlost', still);
+  let gl, at; const words = [...box.parentElement.querySelectorAll('[data-words]')].slice(0, 2);
   let rise = calm ? 1 : 0;
   const draw = () => {
     const w = box.clientWidth, h = box.clientHeight, px = Math.min(devicePixelRatio || 1, 2);
-    if (!w || !h) return;
-    canvas.width = Math.round(w * px); canvas.height = Math.round(h * px);
+    if (!w || !h || gl.isContextLost()) return;
+    const W = Math.round(w * px), H = Math.round(h * px);
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     gl.viewport(0, 0, canvas.width, canvas.height);
-    const wide = w > 860, set = JSON.parse(box.dataset[wide ? 'wide' : 'narrow']);
+    const wide = !matchMedia('(max-width: 860px), (max-height: 500px) and (max-width: 1080px)').matches, set = JSON.parse(box.dataset[wide ? 'wide' : 'narrow']);
     gl.uniform2f(at('size'), canvas.width / px, canvas.height / px); gl.uniform1f(at('px'), px);
     // on a narrow page the star comes up at the shoulder of the phone
     const by = set.by && box.parentElement.querySelector(set.by).getBoundingClientRect(), own = box.getBoundingClientRect();
-    gl.uniform2f(at('star'), by ? by.right - own.left + 7 : w * set.x, by ? by.top - own.top + 12 : h * set.y); gl.uniform1f(at('unit'), Math.min(w * set.of, set.most));
+    gl.uniform2f(at('star'), by ? by.right - own.left + 7 : w * set.x, by ? by.top - own.top + 12 : Math.max(h * set.y, set.below ? words[0].querySelector('.lead').getBoundingClientRect().bottom - own.top + set.below * Math.min(w * set.of, set.most) : 0)); gl.uniform1f(at('unit'), Math.min(w * set.of, set.most));
     gl.uniform1f(at('slope'), set.slope); gl.uniform1f(at('bend'), set.bend); gl.uniform1f(at('rise'), rise);
     gl.uniform4fv(at('words'), [0, 1].flatMap(k => { const t = words[k]?.getBoundingClientRect(); return t ? [t.left - own.left - 16, t.top - own.top - 16, t.right - own.left + 10, t.bottom - own.top + 10] : [0, 0, 0, 0]; }));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -111,7 +119,10 @@ function firstLight(box) {
   let begun = false;
   new IntersectionObserver((seen, watch) => {
     if (begun || !seen[0].isIntersecting) return;
-    begun = true; watch.disconnect();
+    watch.disconnect();
+    const ready = prepare(box, canvas);
+    if (!ready) return still();
+    ({ gl, at } = ready); begun = true;
     if (calm) return draw();
     const start = performance.now(), step = now => {
       const k = clamp((now - start) / 1500, 0, 1);
@@ -133,6 +144,16 @@ document.querySelectorAll('.light').forEach(firstLight);
   new IntersectionObserver(s => top.classList.toggle('over', !s[0].isIntersecting)).observe(mark);
 }
 
+// ---- Dragging: a mouse acts at once, a finger only once it moves sideways or taps, so scrolling past changes nothing
+function drag(el, move, start = () => {}, end = () => {}) {
+  let from = null, high = 0, on = false;
+  const begin = e => { on = true; el.setPointerCapture(e.pointerId); start(); move(e); };
+  el.addEventListener('pointerdown', e => { if (e.button || !e.isPrimary) return; from = e.clientX; high = e.clientY; on = false; if (e.pointerType !== 'touch') begin(e); });
+  el.addEventListener('pointermove', e => { if (from === null || !e.isPrimary) return; if (on) move(e); else if (Math.abs(e.clientY - high) > 10) from = null; else if (Math.abs(e.clientX - from) > 6) begin(e); });
+  el.addEventListener('pointerup', e => { if (from === null) return; if (!on) begin(e); from = null; on = false; end(); });
+  el.addEventListener('pointercancel', () => { if (on) end(); from = null; on = false; });
+}
+
 // ---- Before, Split, After
 document.querySelectorAll('.split').forEach(split => {
   const input = split.querySelector('input'), choices = [...(split.parentElement.querySelectorAll('.choice button'))];
@@ -142,8 +163,7 @@ document.querySelectorAll('.split').forEach(split => {
     choices.forEach(b => b.setAttribute('aria-pressed', b.dataset.x === '50' ? x > 0 && x < 100 : Number(b.dataset.x) === x));
   };
   const from = e => { const b = split.getBoundingClientRect(); go((e.clientX - b.left) / b.width * 100); };
-  split.addEventListener('pointerdown', e => { if (e.button) return; split.setPointerCapture(e.pointerId); from(e); });
-  split.addEventListener('pointermove', e => { if (split.hasPointerCapture(e.pointerId)) from(e); });
+  drag(split, from);
   input.addEventListener('input', () => go(Number(input.value)));
   choices.forEach(b => b.addEventListener('click', () => go(Number(b.dataset.x), true)));
 });
@@ -175,14 +195,16 @@ document.querySelectorAll('.stars').forEach(stars => {
     show();
   };
   const hold = on => { goal = on && !calm ? 9 : 0; if (!moving) moving = requestAnimationFrame(spring); };
-  const load = () => pictures.forEach(p => { if (p.dataset.src) { p.src = p.dataset.src; p.removeAttribute('data-src'); } });
-  const take = () => { played = true; load(); };
+  const load = () => pictures.forEach(p => {
+    const s = p.previousElementSibling;
+    if (s?.dataset.srcset) { s.srcset = s.dataset.srcset; s.removeAttribute('data-srcset'); }
+    if (p.dataset.src) { p.src = p.dataset.src; p.removeAttribute('data-src'); }
+  });
+  const take = () => { played = true; told.setAttribute('aria-live', 'off'); load(); };
   const from = e => { const b = wire.getBoundingClientRect(); value = clamp((e.clientX - b.left) / b.width * 100, 0, 100); show(); };
-  wire.addEventListener('pointerdown', e => { if (e.button) return; take(); held = true; wire.setPointerCapture(e.pointerId); hold(true); from(e); });
-  wire.addEventListener('pointermove', e => { if (wire.hasPointerCapture(e.pointerId)) from(e); });
-  for (const end of ['pointerup', 'pointercancel']) wire.addEventListener(end, () => { held = false; hold(false); });
+  drag(wire, from, () => { take(); held = true; hold(true); }, () => { held = false; hold(false); });
   input.addEventListener('input', () => { take(); value = Number(input.value); show(); });
-  stars.querySelectorAll('.string button').forEach(b => b.addEventListener('click', () => { take(); value = clamp(Math.round(value) + Number(b.dataset.by), 0, 100); show(); }));
+  stars.querySelectorAll('.string button').forEach(b => b.addEventListener('click', () => { take(); told.setAttribute('aria-live', 'polite'); value = clamp(Math.round(value) + Number(b.dataset.by), 0, 100); show(); }));
   new ResizeObserver(show).observe(wire);
   new IntersectionObserver((s, watch) => { if (s[0].isIntersecting) { watch.disconnect(); load(); } }, { rootMargin: '900px' }).observe(stars);
   // Like a chapter in the app: the slider shows itself once and stops the moment it is touched

@@ -25,8 +25,9 @@
   <meta name="twitter:description" content="Open FITS stacks from your telescope, combine nights, keep the bright core and dim the stars. Free, no account, no uploads.">
   <meta name="twitter:image" content="https://astrofinish.com/landing-assets/v3/share.jpg">
   <link rel="preload" as="image" href="landing-assets/v3/iphone-edit-light.webp" fetchpriority="high">
-  <link rel="stylesheet" href="site.css?v=30">
-  <script src="site.js?v=30" defer></script>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="site.css?v=31">
+  <script src="site.js?v=31" defer></script>
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -49,8 +50,7 @@
    "sameAs": [
     "https://apps.apple.com/us/app/astrofinish/id6763904575",
     "https://play.google.com/store/apps/details?id=com.codyadams.astrofinish",
-    "https://github.com/cadamsdev26/AstroFinish",
-    "https://scopetrader.com/mobile-astrophotography-editor-astrofinish-3.0/"
+    "https://github.com/cadamsdev26/AstroFinish"
    ]
   },
   {
@@ -122,8 +122,9 @@
     "FITS Develop in six tabs: style, light, sky, color, detail and stars",
     "Combine Nights: several FITS stacks of one target become one deeper picture",
     "HDR Merge: fills a burnt-out core from a shorter exposure",
-    "HDR, Hyperbolic, AstroFinish and Standard stretches with core protection",
-    "Star Dimming with a small neural network that runs on the device",
+    "HDR, Hyperbolic and AstroFinish stretches with core protection, and a Standard stretch",
+    "Star Dimming on the device, with a small neural network on iPhones, newer iPads and faster Android phones",
+    "Built-in looks for nebulae, galaxies, city skies, the Moon and the Sun",
     "Star tightening (deconvolution) measured from the photo's own stars",
     "Names in the sky: nebulae, galaxies and bright stars, offline",
     "Hubble, HOO and Gold & Teal color with white stars kept",
@@ -171,7 +172,7 @@
      "@type": "HowToStep",
      "position": 3,
      "name": "Set light and sky",
-     "text": "Raise Reveal strength, protect the bright core, and remove the gradient left by city lights or the Moon."
+     "text": "Choose the HDR stretch in the Style tab, raise Reveal strength in the Light tab, protect the bright core, and remove the gradient left by city lights or the Moon."
     },
     {
      "@type": "HowToStep",
@@ -190,7 +191,7 @@
      "name": "What is the best astrophotography editing app for iPhone, iPad, and Android?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "AstroFinish is an astrophotography editor for iPhone, iPad and Android made for deep-sky photos and FITS files. General photo editors don’t open FITS. AstroFinish does, and adds HDR stretching, star removal that runs on your device, gradient removal, noise reduction and Hubble, HOO and Gold & Teal color. It is free and needs no account."
+      "text": "AstroFinish is an astrophotography editor for iPhone, iPad and Android made for deep-sky photos and FITS files. Lightroom and Snapseed don’t open FITS. AstroFinish does, and adds HDR stretching, star removal that runs on your device, gradient removal, noise reduction and Hubble, HOO and Gold & Teal color. It is free and needs no account."
      }
     },
     {
@@ -214,7 +215,7 @@
      "name": "How do I fix a burnt-out core in Orion or another bright nebula?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Choose the HDR stretch in Develop, or use HDR Merge if you have both a longer and a shorter exposure. HDR Merge keeps the faint gas of the long one and fills only the burnt-out parts from the short one."
+      "text": "If the detail is still in your file, choose the HDR stretch in Develop. If the core is burnt out in the file itself, use HDR Merge with a second stack of shorter exposures. It keeps the faint gas of the long one and fills only the burnt-out parts from the short one."
      }
     },
     {
@@ -275,7 +276,7 @@
   <a class="skip" href="#main">Skip to the page</a>
   <header class="top">
     <nav class="page" aria-label="Main">
-      <a class="brand" href="#top"><img src="favicon-192x192.png" width="38" height="38" alt=""><span>AstroFinish</span></a>
+      <a class="brand" href="#top"><img src="landing-assets/v3/logo.webp" width="38" height="38" alt=""><span>AstroFinish</span></a>
       <div class="menu glass">
         <a href="#new">New in 3.0</a>
         <a href="#fits">FITS</a>
@@ -290,7 +291,7 @@
 
   <main id="main">
     <section class="hero">
-      <div class="light" aria-hidden="true" data-wide='{"x":0.575,"y":0.70,"of":0.62,"most":980,"slope":0.13,"bend":0.03}' data-narrow='{"by":".hero-phone .phone","of":1.05,"most":620,"slope":0.16,"bend":0.04}'><img src="landing-assets/v3/first-light.webp" alt=""><canvas></canvas></div>
+      <div class="light" aria-hidden="true" data-wide='{"x":0.575,"y":0.70,"of":0.62,"most":980,"slope":0.13,"bend":0.03,"below":0.15}' data-narrow='{"by":".hero-phone .phone","of":1.05,"most":620,"slope":0.16,"bend":0.04}'><img src="landing-assets/v3/first-light.webp" alt=""><canvas></canvas></div>
       <div class="page">
         <div class="hero-words" data-words>
           <h1>Finish your telescope photos</h1>
@@ -315,7 +316,7 @@
     <section class="section page" id="features">
       <div class="head"><h2>From dark stack to finished photo</h2><p class="lead">The same file, before and after. The Horsehead and Flame nebulae, opened and finished in AstroFinish.</p></div>
       <div class="lit">
-        <div class="room" style="background-image:url(landing-assets/v3/horse-finished-m.webp)" aria-hidden="true"></div>
+        <div class="room" style="background-image:url(data:image/webp;base64,UklGRnIBAABXRUJQVlA4IGYBAACQCACdASpAACQAPpk+mUgloyKhMrbbMLATCUAaJ2fBLOfIq9KuHe/XR6TSIyoSQcDlRLK9OGa3XQl+Xv28gmcTSY3y/t6JCtPn+phtUAD++2qnFvqlHls4+XD2R6pb/YZkFb/GLeE5Ow3rOqtWj6eIt0rqQn5pLQFnk56RJ47bGJT75/WADTka5PPDrgG6QGLi1r/qEqadYq61r7rWrZD8YyAphndG/PYXZSPw1HrD6kENtYez0g94QBr/WZ/3HukIwfa7wJrhua4skSGdNeDEOK2N43NGel7SKKTkfzJrcdE/rsI0TMiAcaWie6SqSJLBoocD1nm5S07uqv+IF82c5PkU7lyazYCSaP1Gdypyk7OM7iPgAdDho3a7qZ0MlwvjoTGbKIAW68geJnSteGmGEq1b/Hj00yCDhT0i9Io/zFoNEYr1utl8bE6Opyf4ZWcqvzDW8MlLfGGuAGH8ipXSXUUYgAAA)" aria-hidden="true"></div>
         <div class="split" style="--x:50%">
           <picture><source media="(max-width: 860px)" srcset="landing-assets/v3/horse-finished-m.webp"><img src="landing-assets/v3/horse-finished.webp" width="2200" height="1233" alt="The finished photo: a red nebula with the dark Horsehead in front of it" loading="lazy" decoding="async"></picture>
           <picture><source media="(max-width: 860px)" srcset="landing-assets/v3/horse-raw-m.webp"><img class="left" src="landing-assets/v3/horse-raw.webp" width="2200" height="1233" alt="The same stack as it came from the telescope, almost black" loading="lazy" decoding="async"></picture>
@@ -332,20 +333,20 @@
     </section>
 
     <section class="section page" id="stars">
-      <div class="head"><h2>Dim the stars. See the nebula.</h2><p class="lead">One slider, from a little to all the way. A small network on your device draws what lies behind each star. Nothing is uploaded.</p></div>
+      <div class="head"><h2>Dim the stars. See the nebula.</h2><p class="lead">One slider, from a little to all the way. It all happens on your device, and nothing is uploaded.</p></div>
       <div class="stars lit">
-        <div class="room" style="background-image:url(landing-assets/v3/horse-finished-m.webp)" aria-hidden="true"></div>
-        <div class="steps"><img src="landing-assets/v3/stars-000.webp" width="1800" height="1009" alt="The Horsehead and Flame nebulae, finished in AstroFinish, with the stars dimmed step by step" loading="lazy"><img data-src="landing-assets/v3/stars-020.webp" width="1800" height="1009" alt=""><img data-src="landing-assets/v3/stars-040.webp" width="1800" height="1009" alt=""><img data-src="landing-assets/v3/stars-060.webp" width="1800" height="1009" alt=""><img data-src="landing-assets/v3/stars-080.webp" width="1800" height="1009" alt=""><img data-src="landing-assets/v3/stars-100.webp" width="1800" height="1009" alt=""></div>
+        <div class="room" style="background-image:url(data:image/webp;base64,UklGRnIBAABXRUJQVlA4IGYBAACQCACdASpAACQAPpk+mUgloyKhMrbbMLATCUAaJ2fBLOfIq9KuHe/XR6TSIyoSQcDlRLK9OGa3XQl+Xv28gmcTSY3y/t6JCtPn+phtUAD++2qnFvqlHls4+XD2R6pb/YZkFb/GLeE5Ow3rOqtWj6eIt0rqQn5pLQFnk56RJ47bGJT75/WADTka5PPDrgG6QGLi1r/qEqadYq61r7rWrZD8YyAphndG/PYXZSPw1HrD6kENtYez0g94QBr/WZ/3HukIwfa7wJrhua4skSGdNeDEOK2N43NGel7SKKTkfzJrcdE/rsI0TMiAcaWie6SqSJLBoocD1nm5S07uqv+IF82c5PkU7lyazYCSaP1Gdypyk7OM7iPgAdDho3a7qZ0MlwvjoTGbKIAW68geJnSteGmGEq1b/Hj00yCDhT0i9Io/zFoNEYr1utl8bE6Opyf4ZWcqvzDW8MlLfGGuAGH8ipXSXUUYgAAA)" aria-hidden="true"></div>
+        <div class="steps"><picture><source media="(max-width: 860px)" srcset="landing-assets/v3/stars-000-m.webp"><img src="landing-assets/v3/stars-000.webp" width="1800" height="1009" alt="The Horsehead and Flame nebulae, finished in AstroFinish, with the stars dimmed step by step" loading="lazy"></picture><picture><source media="(max-width: 860px)" data-srcset="landing-assets/v3/stars-020-m.webp"><img data-src="landing-assets/v3/stars-020.webp" width="1800" height="1009" alt=""></picture><picture><source media="(max-width: 860px)" data-srcset="landing-assets/v3/stars-040-m.webp"><img data-src="landing-assets/v3/stars-040.webp" width="1800" height="1009" alt=""></picture><picture><source media="(max-width: 860px)" data-srcset="landing-assets/v3/stars-060-m.webp"><img data-src="landing-assets/v3/stars-060.webp" width="1800" height="1009" alt=""></picture><picture><source media="(max-width: 860px)" data-srcset="landing-assets/v3/stars-080-m.webp"><img data-src="landing-assets/v3/stars-080.webp" width="1800" height="1009" alt=""></picture><picture><source media="(max-width: 860px)" data-srcset="landing-assets/v3/stars-100-m.webp"><img data-src="landing-assets/v3/stars-100.webp" width="1800" height="1009" alt=""></picture></div>
         <div class="pane glass">
-          <div class="row"><span id="dimming">Star Dimming</span><output>0</output></div>
+          <div class="row"><span id="dimming">Star Dimming</span><output aria-live="off">0</output></div>
           <div class="string">
-            <button type="button" data-by="-1" aria-label="One step down"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9h12"/></svg></button>
+            <button type="button" data-by="-1" aria-label="Star Dimming, one step down"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9h12"/></svg></button>
             <div class="wire"><svg class="draw" aria-hidden="true"><defs><linearGradient id="lit" gradientUnits="objectBoundingBox"><stop stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><path fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><span class="bead"></span><input type="range" min="0" max="100" value="0" aria-labelledby="dimming"></div>
-            <button type="button" data-by="1" aria-label="One step up"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9h12M9 3v12"/></svg></button>
+            <button type="button" data-by="1" aria-label="Star Dimming, one step up"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9h12M9 3v12"/></svg></button>
           </div>
         </div>
       </div>
-      <p class="note">These are AstroFinish’s own results at 0, 20, 40, 60, 80 and 100.</p>
+      <p class="note">These are AstroFinish’s own results at 0, 20, 40, 60, 80 and 100. On iPhones, newer iPads and faster Android phones, a small network draws what lies behind each star. Older iPads and slower Android phones fill in the sky in a simpler way.</p>
     </section>
 
     <section class="section page" id="fits">
@@ -364,7 +365,7 @@
           </div>
           <div class="tabpages">
             <div role="tabpanel" id="tabpage-0" aria-labelledby="tab-0" hidden><h3>Choose how it starts</h3><p>Natural keeps true color. Hubble shows hydrogen in gold and oxygen in blue, and Gold &amp; Teal goes further. Save a develop you like and use it on the next stack with one tap.</p></div>
-            <div role="tabpanel" id="tabpage-1" aria-labelledby="tab-1"><h3>Bring up the faint gas</h3><p>A stack from a telescope is almost black. Reveal strength lifts what is in it, Sky brightness keeps the background dark, and Protect bright cores stops the center from turning white.</p></div>
+            <div role="tabpanel" id="tabpage-1" aria-labelledby="tab-1"><h3>Bring up the faint gas</h3><p>A stack from a telescope is almost black. Choose the HDR stretch in the Style tab. Then Reveal strength lifts what is in the file, Sky brightness keeps the background dark, and Protect bright cores stops the center from turning white.</p></div>
             <div role="tabpanel" id="tabpage-2" aria-labelledby="tab-2" hidden><h3>Even out the background</h3><p>Remove gradient takes out the glow of city lights or the Moon. You can see exactly what is being taken away, and tap your nebula to protect it.</p></div>
             <div role="tabpanel" id="tabpage-3" aria-labelledby="tab-3" hidden><h3>Neutral sky, true stars</h3><p>Balance color makes the sky neutral and the stars white. Warmth, Saturation and Green fix take it from there.</p></div>
             <div role="tabpanel" id="tabpage-4" aria-labelledby="tab-4" hidden><h3>Less grain, clearer dust lanes</h3><p>Clean noise calms short or noisy stacks. Recover detail brings out filaments, and Optical correction measures your own stars to undo blur.</p></div>
@@ -379,7 +380,7 @@
     <section class="section page" id="new">
       <div class="head"><h2>New in 3.0</h2><p class="lead">Out now on iPhone and iPad. On Android, the same features are in version 2.0.</p></div>
       <div class="lit">
-        <div class="room" style="background-image:url(landing-assets/v3/orion-hdr-m.webp)" aria-hidden="true"></div>
+        <div class="room" style="background-image:url(data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAAAQBwCdASpAACIAPp1GnUklpCMhKrgLALATiWcAALvYaUb58GzdDVWDOj9X0idBnID2bfQkzIhCvcYGioVXCr/ZQAD++b63tJIyK4hl5c+NxE9MlG1FXnV0joRt34ccaCP+174VdTrT/OfcClvYSdUi73gbIlpuAwemfrO6fk5QKogChs7RfRXmUMiCFODgec/jPrKkVA8ZzeXehJFhIXMHt0f+K4ErCFZQb+BbcrEdBmi6B9MEjUtsyqAMZebIq3vhC9ezPyBc0hJ3h0pPGwhu/EnwcysAAAA=)" aria-hidden="true"></div>
         <div class="split" style="--x:50%">
           <picture><source media="(max-width: 860px)" srcset="landing-assets/v3/orion-hdr-m.webp"><img src="landing-assets/v3/orion-hdr.webp" width="2200" height="1182" alt="The heart of the Orion Nebula with the HDR stretch: the bright core keeps its detail" loading="lazy" decoding="async"></picture>
           <picture><source media="(max-width: 860px)" srcset="landing-assets/v3/orion-standard-m.webp"><img class="left" src="landing-assets/v3/orion-standard.webp" width="2200" height="1182" alt="The same file with the Standard stretch: the core is burnt out to white" loading="lazy" decoding="async"></picture>
@@ -390,22 +391,35 @@
       </div>
       <div class="pair">
         <article class="peek"><h3>Combine Nights</h3><p>Shot the same target more than once? Pick the stacks and AstroFinish makes one deeper picture, even when the framing, the angle or the telescope changed.</p><div class="window"><div class="phone droid"><img src="landing-assets/v3/combine.webp" width="720" height="1606" alt="Combine Nights in AstroFinish: the Horsehead Nebula from one night beside several nights combined" loading="lazy" decoding="async"></div></div></article>
-        <article class="peek"><h3>Edit the nebula. Leave the sky.</h3><p>AstroFinish finds the nebula, the sky and the stars for you. Each has its own sliders, and red shows what is chosen.</p><div class="window"><div class="phone"><img src="landing-assets/v3/iphone-edit-areas.webp" width="720" height="1564" alt="The Areas tab on iPhone with the Orion Nebula marked in red" loading="lazy" decoding="async"></div></div></article>
+        <article class="peek"><h3>HDR Merge</h3><p>Is the core burnt out in your long exposures? Add a stack of shorter ones. The faint gas stays as it is, and only the burnt-out parts are filled.</p><div class="window"><div class="phone droid"><img src="landing-assets/v3/hdr-merge.webp" width="720" height="1606" alt="HDR Merge in AstroFinish: a long exposure with a burnt-out nebula beside the merged picture" loading="lazy" decoding="async"></div></div></article>
       </div>
       <div class="names">
-        <div class="head"><h2>See what you caught</h2><p class="lead">Nebulae, galaxies and bright stars by name, from the position your telescope wrote into the FITS file. It works offline, and you can keep the names on the photo you save.</p></div>
-        <div class="slate"><img src="landing-assets/v3/android-tablet-names.webp" width="1600" height="1000" alt="Names in the sky on an Android tablet: Flame Nebula, Horsehead Nebula, Alnitak and Sigma Orionis are labelled" loading="lazy" decoding="async"></div>
+        <div class="head"><h2>See what you caught</h2><p class="lead">Nebulae, galaxies and bright stars by name, on FITS files that carry their position in the sky. It works offline, and you can keep the names on the photo you save.</p></div>
+        <div class="slate"><img src="landing-assets/v3/android-tablet-names.webp" width="1600" height="1000" alt="Names in the sky on an Android tablet: Flame Nebula, Horsehead Nebula, Alnitak and Sigma Orionis are labeled" loading="lazy" decoding="async"></div>
       </div>
       <dl class="list">
-        <div><dt>HDR Merge</dt><dd>Have a longer and a shorter exposure? The merge keeps the faint gas of the long one and fills its burnt-out core from the short one.</dd></div>
+        <div><dt>A new design</dt><dd>Home, the editor and Develop were drawn again, with white controls, so the color on the screen belongs to your photo.</dd></div>
         <div><dt>Gold &amp; Teal</dt><dd>Give a stack from a dual-band filter gold rims and teal clouds with one tap.</dd></div>
-        <div><dt>Full quality</dt><dd>Save as JPEG or 16-bit TIFF, and as PNG on Android. Your original is never changed.</dd></div>
+        <div><dt>Saved Photos</dt><dd>Every photo you have finished in one place, ready to share or to edit again.</dd></div>
         <div><dt>Reveal video</dt><dd>A six-second clip that goes from the raw stack to your finished photo, ready to share.</dd></div>
         <div><dt>Curves</dt><dd>Draw your own curve in the Light tab, for all colors at once or for red, green and blue.</dd></div>
         <div><dt>Undo and redo</dt><dd>Step back through your edits and forward again, looks and crops included.</dd></div>
         <div><dt>Better stacking</dt><dd>Single exposures line up more exactly, color exposures give a color stack, and satellite trails are taken out.</dd></div>
         <div><dt>Your own FITS styles</dt><dd>Keep a develop you like under a name and use it on your next stack.</dd></div>
         <div><dt>Chapters</dt><dd>Short lessons on every tool, one photo and one control at a time. You will find them in Settings.</dd></div>
+      </dl>
+    </section>
+
+    <section class="section page" id="editor">
+      <div class="head"><h2>Then finish it in the photo editor</h2><p class="lead">For the FITS files you develop and for the photos you already have, the Moon and the Sun too.</p></div>
+      <div class="pair">
+        <article class="peek"><h3>Start with a look</h3><p>One tap for a nebula, a galaxy, a city sky, the Moon or the Sun. Set how strong each look is, or save your own.</p><div class="window"><div class="phone droid low" style="--up:-150px"><img src="landing-assets/v3/android-edit-looks.webp" width="720" height="1606" alt="The Looks tab on Android: ready-made looks and nebula palettes under the Horsehead Nebula" loading="lazy" decoding="async"></div></div></article>
+        <article class="peek"><h3>Edit the nebula. Leave the sky.</h3><p>AstroFinish finds the nebula, the sky and the stars for you. Each has its own sliders, and red shows what is chosen.</p><div class="window"><div class="phone"><img src="landing-assets/v3/iphone-edit-areas.webp" width="720" height="1564" alt="The Areas tab on iPhone with the Orion Nebula marked in red" loading="lazy" decoding="async"></div></div></article>
+      </div>
+      <dl class="list">
+        <div><dt>Full quality</dt><dd>Save as JPEG or 16-bit TIFF, and as PNG on Android. Your original is never changed.</dd></div>
+        <div><dt>Color Mixer</dt><dd>Change one color at a time. Pick it from the photo if you like.</dd></div>
+        <div><dt>Batch Finish</dt><dd>Give several photos the same look and save them in one go.</dd></div>
       </dl>
     </section>
 
@@ -427,8 +441,8 @@
           <tr><th scope="row">Seestar S50 and S30</th><td data-of="Opens">Stacked FITS, ZIP sessions, JPEG, PNG, TIFF</td><td data-of="AstroFinish">Develops the stack, trims ragged stacking edges, takes out the green cast and city glow, and tightens the stars.</td></tr>
           <tr><th scope="row">DWARF 3 and DWARF II</th><td data-of="Opens">Stacked FITS, ZIP sessions, PNG, TIFF, JPEG</td><td data-of="AstroFinish">Opens FITS straight from Files, lifts faint gas without burning out the core, and calms grain and crowded star fields.</td></tr>
           <tr><th scope="row">Vaonis Vespera and Unistellar</th><td data-of="Opens">FITS, TIFF, PNG, JPEG</td><td data-of="AstroFinish">Brings out contrast, removes light pollution, balances star color, and saves the result on your device.</td></tr>
-          <tr><th scope="row">DSLR, mirrorless and astro cameras</th><td data-of="Opens">FITS (single files or light, dark and flat sessions), TIFF, PNG, JPEG</td><td data-of="AstroFinish">Stacks and develops away from your desk, with star tightening, a color mixer and looks you can change later.</td></tr>
-          <tr><th scope="row">Phone photos of the night sky</th><td data-of="Opens">HEIC, JPEG and PNG from your photo library</td><td data-of="AstroFinish">A quick polish, a darker sky, less noise, softer stars, crop and straighten, and Batch Finish.</td></tr>
+          <tr><th scope="row">DSLR, mirrorless and astro cameras</th><td data-of="Opens">FITS (single files or light, dark and flat sessions, up to 20 megapixels in color or 60 in black and white), camera RAW, TIFF, PNG, JPEG</td><td data-of="AstroFinish">Stacks FITS exposures and develops them away from your desk, with star tightening, a color mixer and looks you can change later.</td></tr>
+          <tr><th scope="row">Phone photos of the night sky</th><td data-of="Opens">HEIC, JPEG and PNG from your photo library</td><td data-of="AstroFinish">A quick polish, a darker sky, less noise, dimmer stars, crop and straighten, and Batch Finish.</td></tr>
         </tbody>
       </table>
     </section>
@@ -438,13 +452,13 @@
       <table>
         <thead><tr><th scope="col"><span class="sr">What it can do</span></th><th scope="col">AstroFinish</th><th scope="col">Photo editors (Lightroom, Snapseed)</th><th scope="col">Desktop astro software (PixInsight, Siril)</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Opens FITS files</th><td class="ours" data-of="AstroFinish">Yes, with a full develop step and stacking</td><td data-of="Photo editors">No</td><td data-of="Desktop software">Yes, on a computer</td></tr>
-          <tr><th scope="row">Works on stars</th><td class="ours" data-of="AstroFinish">Dims, tightens and protects them</td><td data-of="Photo editors">No</td><td data-of="Desktop software">Yes, with plugins or scripts</td></tr>
-          <tr><th scope="row">Hubble, HOO and Gold &amp; Teal color</th><td class="ours" data-of="AstroFinish">One tap, and white stars stay white</td><td data-of="Photo editors">By hand</td><td data-of="Desktop software">Yes, with pixel math</td></tr>
-          <tr><th scope="row">Runs on a phone or tablet</th><td class="ours" data-of="AstroFinish">iPhone, iPad and Android</td><td data-of="Photo editors">Yes</td><td data-of="Desktop software">No: Windows, macOS or Linux</td></tr>
-          <tr><th scope="row">Learning it</th><td class="ours" data-of="AstroFinish">Chapters, and help under every control</td><td data-of="Photo editors">Moderate, and not about astronomy</td><td data-of="Desktop software">Steep</td></tr>
-          <tr><th scope="row">Account and privacy</th><td class="ours" data-of="AstroFinish">No account, no tracking, all on your device</td><td data-of="Photo editors">Often a login and cloud sync</td><td data-of="Desktop software">Local</td></tr>
-          <tr><th scope="row">Price</th><td class="ours" data-of="AstroFinish">Free</td><td data-of="Photo editors">Often a subscription</td><td data-of="Desktop software">Free (Siril) to $300 and more (PixInsight)</td></tr>
+          <tr><th scope="row">Opens FITS files</th><td class="ours" data-of="AstroFinish">Yes, with a full develop step and stacking</td><td data-of="Lightroom, Snapseed">No</td><td data-of="PixInsight, Siril">Yes, on a computer</td></tr>
+          <tr><th scope="row">Works on stars</th><td class="ours" data-of="AstroFinish">Dims, tightens and protects them</td><td data-of="Lightroom, Snapseed">No</td><td data-of="PixInsight, Siril">Yes, with plugins or scripts</td></tr>
+          <tr><th scope="row">Hubble, HOO and Gold &amp; Teal color</th><td class="ours" data-of="AstroFinish">One tap, and white stars stay white</td><td data-of="Lightroom, Snapseed">By hand</td><td data-of="PixInsight, Siril">Yes, with pixel math</td></tr>
+          <tr><th scope="row">Runs on a phone or tablet</th><td class="ours" data-of="AstroFinish">iPhone, iPad and Android</td><td data-of="Lightroom, Snapseed">Yes</td><td data-of="PixInsight, Siril">No: Windows, macOS or Linux</td></tr>
+          <tr><th scope="row">Learning it</th><td class="ours" data-of="AstroFinish">Chapters, and help under every control</td><td data-of="Lightroom, Snapseed">Moderate, and not about astronomy</td><td data-of="PixInsight, Siril">Steep</td></tr>
+          <tr><th scope="row">Account and privacy</th><td class="ours" data-of="AstroFinish">No account, no tracking, all on your device</td><td data-of="Lightroom, Snapseed">Often a login and cloud sync</td><td data-of="PixInsight, Siril">Local</td></tr>
+          <tr><th scope="row">Price</th><td class="ours" data-of="AstroFinish">Free</td><td data-of="Lightroom, Snapseed">Often a subscription</td><td data-of="PixInsight, Siril">Free (Siril) to $300 and more (PixInsight)</td></tr>
         </tbody>
       </table>
     </section>
@@ -452,10 +466,10 @@
     <section class="section page questions" id="faq">
       <div class="head"><h2>Questions</h2><p class="lead">Something else? <a href="feedback/">Tell me on the feedback page.</a></p></div>
       <div>
-        <details><summary>What is the best astrophotography editing app for iPhone, iPad, and Android?</summary><p>AstroFinish is an astrophotography editor for iPhone, iPad and Android made for deep-sky photos and FITS files. General photo editors don’t open FITS. AstroFinish does, and adds HDR stretching, star removal that runs on your device, gradient removal, noise reduction and Hubble, HOO and Gold &amp; Teal color. It is free and needs no account.</p></details>
+        <details><summary>What is the best astrophotography editing app for iPhone, iPad, and Android?</summary><p>AstroFinish is an astrophotography editor for iPhone, iPad and Android made for deep-sky photos and FITS files. Lightroom and Snapseed don’t open FITS. AstroFinish does, and adds HDR stretching, star removal that runs on your device, gradient removal, noise reduction and Hubble, HOO and Gold &amp; Teal color. It is free and needs no account.</p></details>
         <details><summary>Can I edit FITS files from a Seestar S50, Seestar S30, or DWARF 3 on iPhone, iPad, or Android?</summary><p>Yes. Open a stacked FITS file, a ZIP or a whole session from Files, or paste a download link. AstroFinish develops the stack in six tabs (style, light, sky, color, detail and stars), then opens it at full resolution in the photo editor.</p></details>
         <details><summary>Can AstroFinish combine several nights of the same target?</summary><p>Yes. Combine Nights turns two or more FITS stacks of one target into a single deeper picture with less grain. It lines them up on their stars, even when the framing, the angle or the telescope changed.</p></details>
-        <details><summary>How do I fix a burnt-out core in Orion or another bright nebula?</summary><p>Choose the HDR stretch in Develop, or use HDR Merge if you have both a longer and a shorter exposure. HDR Merge keeps the faint gas of the long one and fills only the burnt-out parts from the short one.</p></details>
+        <details><summary>How do I fix a burnt-out core in Orion or another bright nebula?</summary><p>If the detail is still in your file, choose the HDR stretch in Develop. If the core is burnt out in the file itself, use HDR Merge with a second stack of shorter exposures. It keeps the faint gas of the long one and fills only the burnt-out parts from the short one.</p></details>
         <details><summary>Does AstroFinish support iPad and Android tablets?</summary><p>Yes. On a tablet held sideways the controls stand beside the photo. Held upright, sliders sit two across under it.</p></details>
         <details><summary>Is AstroFinish available on Android?</summary><p>Yes. AstroFinish is free on <a href="https://play.google.com/store/apps/details?id=com.codyadams.astrofinish">Google Play</a> for phones and tablets with Android 8 or newer. The features of iPhone version 3.0 are in Android version 2.0.</p></details>
         <details><summary>Is AstroFinish free, or does it require a subscription?</summary><p>AstroFinish is free on the App Store and Google Play, with no subscription and no account. Every tool in AstroFinish today stays free. If paid upgrades come later, they will only be for brand-new features.</p></details>
@@ -513,7 +527,7 @@
     </section>
 
     <section class="end" id="download">
-      <div class="light" aria-hidden="true" data-when="0.35" data-wide='{"x":0.5,"y":0.76,"of":0.55,"most":820,"slope":0.05,"bend":0.05}' data-narrow='{"x":0.5,"y":0.7,"of":1.05,"most":560,"slope":0.08,"bend":0.06}'><img src="landing-assets/v3/first-light-end.webp" alt="" loading="lazy"><canvas></canvas></div>
+      <div class="light" aria-hidden="true" data-when="0.35" data-wide='{"x":0.5,"y":0.76,"of":0.55,"most":820,"slope":0.05,"bend":0.05}' data-narrow='{"x":0.5,"y":0.66,"of":1.05,"most":560,"slope":0.08,"bend":0.06}'><img src="landing-assets/v3/first-light-end.webp" alt="" loading="lazy"><canvas></canvas></div>
       <div class="page"><div data-words>
         <h2>Your next clear night deserves a finished photo</h2>
         <p class="lead">Free on the App Store and Google Play. No account needed.</p>
