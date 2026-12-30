@@ -266,6 +266,7 @@ details p { padding: 0 40px 24px 0; color: #dce8f0; }
   tbody th { font-size: 1.12rem; }
   td { display: grid; grid-template-columns: min(8.6em, 42%) minmax(0, 1fr); gap: 14px; margin-top: 9px; }
   .foot { padding-top: 128px; }
+  .end .light img { height: 87%; -webkit-mask-image: linear-gradient(#000 85%, transparent); mask-image: linear-gradient(#000 85%, transparent); }
   td::before { content: attr(data-of); color: var(--soft); font-weight: 400; }
 }
 /* low screens, such as a phone held sideways: photo and slider fit on the screen together */
@@ -284,7 +285,7 @@ details p { padding: 0 40px 24px 0; color: #dce8f0; }
 @media (max-width: 350px) { .menu a { padding: 0 12px; } }
 /* without JavaScript everything can still be read */
 html:not(.js) .top::before { opacity: 1; }
-html:not(.js) :is(.choice, .tabbar, .string) { display: none; }
+html:not(.js) :is(.choice, .choice + p, .tabbar, .pane) { display: none; }
 html:not(.js) .tabpages { gap: 26px; }
 html:not(.js) .tabpages > div { grid-area: auto; visibility: visible; }
 @media (prefers-reduced-motion: reduce) {
