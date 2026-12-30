@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#020408">
+  <meta name="theme-color" content="#061120">
   <title>AstroFinish Feedback & Beta — iPhone, iPad & Android</title>
   <meta name="description" content="Share quick feedback on AstroFinish for iPhone, iPad, and Android, request features, report bugs, or sign up for TestFlight and Android beta builds.">
   <link rel="canonical" href="https://astrofinish.com/feedback/">
@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://astrofinish.com/feedback/">
   <meta property="og:title" content="AstroFinish Feedback & Beta">
   <meta property="og:description" content="Tell Cody what gear you shoot with, how AstroFinish works on your iPhone, iPad, or Android device, and what to build next.">
-  <meta property="og:image" content="https://astrofinish.com/landing-assets/app-icon.png">
+  <meta property="og:image" content="https://astrofinish.com/landing-assets/v3/share.jpg">
   <style>
     :root {
       --obsidian: #020408;
@@ -23,11 +23,11 @@
       --graphite: #111820;
       --slate: #26313b;
       --moonlight: #f3f6f8;
-      --mist: #aab6c4;
-      --ice: #8fd8ea;
-      --amber: #ddaa59;
+      --mist: #c3d0dc;
+      --ice: #f3f6f8;
+      --amber: #f3f6f8;
       --line: rgba(243, 246, 248, 0.12);
-      --line-strong: rgba(143, 216, 234, 0.36);
+      --line-strong: rgba(243, 246, 248, 0.36);
       --ease: cubic-bezier(.2, .8, .2, 1);
     }
 
@@ -41,8 +41,8 @@
       font-family: ui-rounded, "SF Pro Rounded", "Avenir Next Rounded", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.5;
       background:
-        radial-gradient(circle at 15% 0, rgba(143, 216, 234, 0.13), transparent 30rem),
-        radial-gradient(circle at 90% 8%, rgba(221, 170, 89, 0.08), transparent 28rem),
+        radial-gradient(circle at 15% 0, rgba(243, 246, 248, 0.13), transparent 30rem),
+        radial-gradient(circle at 90% 8%, rgba(243, 246, 248, 0.08), transparent 28rem),
         linear-gradient(140deg, var(--obsidian), var(--midnight) 48%, #000);
     }
 
@@ -55,7 +55,7 @@
       opacity: 0.24;
       background-image:
         radial-gradient(circle, rgba(243, 246, 248, 0.72) 0 1px, transparent 1.7px),
-        radial-gradient(circle, rgba(143, 216, 234, 0.45) 0 1px, transparent 1.6px);
+        radial-gradient(circle, rgba(243, 246, 248, 0.45) 0 1px, transparent 1.6px);
       background-position: 0 0, 44px 72px;
       background-size: 151px 173px, 211px 197px;
     }
@@ -78,7 +78,7 @@
       display: inline-flex;
       align-items: center;
       gap: 11px;
-      font-weight: 850;
+      font-weight: 640;
       letter-spacing: -0.02em;
     }
 
@@ -91,7 +91,7 @@
 
     .back {
       font-size: 0.82rem;
-      font-weight: 800;
+      font-weight: 640;
       color: var(--mist);
       padding: 9px 14px;
       border: 1px solid var(--line);
@@ -102,7 +102,7 @@
 
     .back:hover {
       border-color: var(--line-strong);
-      background: rgba(143, 216, 234, 0.1);
+      background: rgba(243, 246, 248, 0.1);
       color: var(--moonlight);
     }
 
@@ -113,14 +113,13 @@
       align-items: center;
       gap: 8px;
       padding: 7px 12px;
-      border: 1px solid rgba(143, 216, 234, 0.25);
+      border: 1px solid rgba(243, 246, 248, 0.25);
       border-radius: 999px;
-      background: rgba(143, 216, 234, 0.07);
+      background: rgba(243, 246, 248, 0.07);
       color: var(--ice);
       font-size: 0.71rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-weight: 640;
+      letter-spacing: 0;
     }
 
     .eyebrow::before {
@@ -135,9 +134,9 @@
     .hero h1 {
       font-size: clamp(2.55rem, 7.6vw, 4.4rem);
       line-height: 0.98;
-      letter-spacing: -0.055em;
+      letter-spacing: -0.034em;
       margin: 16px 0 14px;
-      font-weight: 900;
+      font-weight: 640;
     }
 
     .hero > p {
@@ -165,21 +164,21 @@
       border: 1px solid rgba(243, 246, 248, 0.08);
       color: rgba(243, 246, 248, 0.78);
       font-size: 0.78rem;
-      font-weight: 800;
+      font-weight: 640;
     }
 
     .meta-pill.ice {
-      border-color: rgba(143, 216, 234, 0.24);
-      background: rgba(143, 216, 234, 0.07);
+      border-color: rgba(243, 246, 248, 0.24);
+      background: rgba(243, 246, 248, 0.07);
       color: var(--ice);
     }
 
     .promise {
       margin-top: 20px;
       padding: 16px 18px;
-      border: 1px solid rgba(143, 216, 234, 0.26);
+      border: 1px solid rgba(243, 246, 248, 0.26);
       border-radius: 18px;
-      background: rgba(143, 216, 234, 0.065);
+      background: rgba(243, 246, 248, 0.065);
     }
 
     .promise strong {
@@ -223,14 +222,13 @@
       margin: 0;
       font-size: 1.08rem;
       letter-spacing: -0.02em;
-      font-weight: 850;
+      font-weight: 640;
     }
 
     .tag {
       font-size: 0.72rem;
-      font-weight: 850;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-weight: 640;
+      letter-spacing: 0;
       padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid rgba(243, 246, 248, 0.12);
@@ -239,15 +237,15 @@
     }
 
     .tag.req {
-      border-color: rgba(143, 216, 234, 0.28);
+      border-color: rgba(243, 246, 248, 0.28);
       color: var(--ice);
-      background: rgba(143, 216, 234, 0.08);
+      background: rgba(243, 246, 248, 0.08);
     }
 
     .tag.counter {
-      border-color: rgba(221, 170, 89, 0.3);
+      border-color: rgba(243, 246, 248, 0.3);
       color: #f3cf8c;
-      background: rgba(221, 170, 89, 0.08);
+      background: rgba(243, 246, 248, 0.08);
     }
 
     .hint {
@@ -267,7 +265,7 @@
       display: block;
       margin: 0 0 10px;
       font-size: 0.9rem;
-      font-weight: 800;
+      font-weight: 640;
       color: rgba(243, 246, 248, 0.92);
     }
 
@@ -302,8 +300,8 @@
     }
 
     .chip:hover {
-      border-color: rgba(143, 216, 234, 0.34);
-      background: rgba(143, 216, 234, 0.08);
+      border-color: rgba(243, 246, 248, 0.34);
+      background: rgba(243, 246, 248, 0.08);
     }
 
     .chip:active {
@@ -319,10 +317,10 @@
     }
 
     .chip:has(input:checked) {
-      border-color: rgba(143, 216, 234, 0.7);
-      background: rgba(143, 216, 234, 0.18);
+      border-color: rgba(243, 246, 248, 0.7);
+      background: rgba(243, 246, 248, 0.18);
       color: var(--moonlight);
-      box-shadow: 0 0 0 1px rgba(143, 216, 234, 0.25) inset;
+      box-shadow: 0 0 0 1px rgba(243, 246, 248, 0.25) inset;
     }
 
     .chip:has(input:focus-visible) {
@@ -365,13 +363,13 @@
     }
 
     .option:hover {
-      border-color: rgba(143, 216, 234, 0.28);
-      background: rgba(143, 216, 234, 0.06);
+      border-color: rgba(243, 246, 248, 0.28);
+      background: rgba(243, 246, 248, 0.06);
     }
 
     .option:has(input:checked) {
-      border-color: rgba(143, 216, 234, 0.62);
-      background: rgba(143, 216, 234, 0.13);
+      border-color: rgba(243, 246, 248, 0.62);
+      background: rgba(243, 246, 248, 0.13);
     }
 
     .option small {
@@ -413,8 +411,8 @@
     textarea:focus,
     input:focus,
     select:focus {
-      border-color: rgba(143, 216, 234, 0.55);
-      box-shadow: 0 0 0 3px rgba(143, 216, 234, 0.09);
+      border-color: rgba(243, 246, 248, 0.55);
+      box-shadow: 0 0 0 3px rgba(243, 246, 248, 0.09);
     }
 
     .conditional {
@@ -422,14 +420,14 @@
       margin-top: 14px;
       padding: 14px;
       border-radius: 16px;
-      border: 1px solid rgba(143, 216, 234, 0.2);
-      background: rgba(143, 216, 234, 0.055);
+      border: 1px solid rgba(243, 246, 248, 0.2);
+      background: rgba(243, 246, 248, 0.055);
       animation: fadeIn 200ms var(--ease);
     }
 
     .conditional.amber {
-      border-color: rgba(221, 170, 89, 0.28);
-      background: rgba(221, 170, 89, 0.075);
+      border-color: rgba(243, 246, 248, 0.28);
+      background: rgba(243, 246, 248, 0.075);
     }
 
     .conditional.open {
@@ -454,7 +452,7 @@
       padding: 10px 12px;
       border-left: 3px solid var(--ice);
       border-radius: 8px;
-      background: rgba(143, 216, 234, 0.06);
+      background: rgba(243, 246, 248, 0.06);
       color: rgba(243, 246, 248, 0.8);
       font-size: 0.83rem;
       font-weight: 650;
@@ -478,9 +476,9 @@
       color: var(--obsidian);
       font: inherit;
       font-size: 0.94rem;
-      font-weight: 900;
+      font-weight: 640;
       cursor: pointer;
-      box-shadow: 0 18px 36px rgba(143, 216, 234, 0.16);
+      box-shadow: 0 18px 36px rgba(243, 246, 248, 0.16);
       transition: transform 160ms var(--ease), opacity 160ms var(--ease);
     }
 
@@ -503,15 +501,15 @@
 
     .status.success {
       display: block;
-      border: 1px solid rgba(143, 216, 234, 0.3);
-      background: rgba(143, 216, 234, 0.1);
+      border: 1px solid rgba(243, 246, 248, 0.3);
+      background: rgba(243, 246, 248, 0.1);
       color: var(--moonlight);
     }
 
     .status.failure {
       display: block;
-      border: 1px solid rgba(221, 170, 89, 0.32);
-      background: rgba(221, 170, 89, 0.1);
+      border: 1px solid rgba(243, 246, 248, 0.32);
+      background: rgba(243, 246, 248, 0.1);
       color: #f5dfbd;
     }
 
@@ -533,7 +531,7 @@
     }
 
     .privacy-note a {
-      color: rgba(143, 216, 234, 0.88);
+      color: rgba(243, 246, 248, 0.88);
       text-decoration: underline;
       text-underline-offset: 2px;
     }
@@ -569,6 +567,19 @@
       .submit { width: 100%; }
       .progress-note { text-align: center; }
     }
+  
+    /* A chosen answer is white, as a chosen button is in the app */
+    .chip:has(input:checked) { background: #f3f6f8; border-color: #f3f6f8; color: #0a1826; box-shadow: none; }
+    .chip:has(input:checked) .chip-dot { background: #0a1826; box-shadow: none; }
+
+    /* The app's own page: night at the top, first blue at the bottom, clear glass on it */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
+      background: linear-gradient(177deg, #061120 0, #0a1d30 26%, #10304c 64%, #184a6b 100%);
+    }
+    body::before { display: none; }
+    .hero h1 { font-weight: 680; }
+    .brand img { border-radius: 10px; border: 0; }
   </style>
 </head>
 <body>
@@ -580,7 +591,7 @@
   <main class="shell">
     <section class="hero">
       <span class="eyebrow">AstroFinish Feedback</span>
-      <h1>Got 45 seconds? Help shape what's <span style="color:var(--ice)">next.</span></h1>
+      <h1>Got 45 seconds? Help shape what's next.</h1>
       <p>AstroFinish runs natively on iPhone, iPad, and Android. Tap the quick options that fit you — no essay required — so I spend time building what actually helps your night-sky edits.</p>
       <div class="meta-row">
         <span class="meta-pill ice">Only 3 quick taps required</span>

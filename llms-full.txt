@@ -7,7 +7,8 @@
 - **Google Play (Android Phones & Tablets)**: https://play.google.com/store/apps/details?id=com.codyadams.astrofinish
 - **Feedback & Beta**: https://astrofinish.com/feedback/
 - **Developer**: Cody Adams
-- **Platforms**: iOS & iPadOS (v2.1) · Android (v1.0)
+- **Platforms**: iOS & iPadOS 17 or later (version 3.0) · Android 8 or later (version 2.0, with the same features)
+- **In the news**: "Mobile Astrophotography Editor AstroFinish 3.0 Combines Multiple Nights and Merges HDR Exposures", ScopeTrader, December 30, 2026: https://scopetrader.com/mobile-astrophotography-editor-astrofinish-3.0/
 - **Pricing**: Free on the Apple App Store and Google Play. All existing features stay free permanently; no account or subscription is required.
 - **Privacy**: 100% on-device processing. No analytics SDKs, no ad trackers, no cloud photo sync, and no required login. Original imported photos and FITS files are never overwritten.
 
@@ -16,7 +17,7 @@
 ## Platforms & Device Support
 
 - **iPhone (iOS)**: Available now on the Apple App Store. Compact, thumb-friendly darkroom workflow.
-- **iPad (iPadOS)**: Available now in AstroFinish 2.1. Adaptive wide and tall layouts fill the full iPad screen in both landscape (controls docked beside a full-height photo canvas) and portrait (two-column slider controls below the photo).
+- **iPad (iPadOS)**: Available now. Adaptive wide and tall layouts fill the full iPad screen in both landscape (controls docked beside a full-height photo canvas) and portrait (two-column slider controls below the photo).
 - **Android (Phone & Tablet)**: Available now free on Google Play (https://play.google.com/store/apps/details?id=com.codyadams.astrofinish). Built natively with Kotlin and Jetpack Compose, delivering adaptive phone and tablet layouts with the same local-first privacy posture and linear FITS editing workflow.
 
 ---
@@ -33,6 +34,23 @@ AstroFinish works with both linear telescope FITS captures and already-stretched
 | **DSLR & Mirrorless Cameras** | TIFF, PNG, JPEG, stacked FITS | Remove orange light pollution and green casts, lift faint nebulosity or galaxy dust lanes, crop & straighten |
 | **Dedicated Astro Cameras / Traditional Rigs** | Linear FITS (single or light/dark/flat sessions), TIFF | Mobile review, linear stretch, deconvolution star tightening, narrowband SHO/HOO palettes, quick shareable exports |
 | **Smartphone Astrophotography** | Photos library imports (JPEG, PNG, HEIC) | Quick Looks, sky background darkening, noise cleanup, star softening, batch finishing |
+
+---
+
+## New in 3.0 (iPhone and iPad) and 2.0 (Android)
+
+- **Combine Nights**: two or more finished FITS stacks of the same target become one deeper picture with less grain. They are lined up on their stars, even when framing, angle or telescope changed.
+- **HDR Merge**: two or more finished stacks of one target from longer and shorter exposures. The faint parts stay as the long exposure recorded them; only burnt-out parts are filled from the short one.
+- **FITS Develop in six tabs**: Style, Light, Sky, Color, Detail and Stars, each in a Simple and an Advanced size.
+- **HDR stretch**: brings out faint gas and protects bright cores. Standard, Hyperbolic and AstroFinish stretches are there too.
+- **Gold & Teal style**: gold rims and teal clouds from dual-band filter data.
+- **Star Dimming**: one slider from a little to all the way. A small neural network on the device draws what lies behind each star.
+- **Names in the sky**: nebulae, galaxies and bright stars by name, from the position in the FITS file, offline. Export can keep them on the photo.
+- **Areas**: separate sliders for the subject, the sky, the stars and up to six painted areas.
+- **Curves** for all colors or for red, green and blue; **undo and redo**, looks and crops included.
+- **Reveal video**: a six-second clip from the original to the finished photo.
+- **Better stacking**: single exposures line up more exactly, color exposures give a color stack, satellite trails are taken out.
+- **Your own FITS styles**, saved under a name. **Chapters**: short lessons on every tool, in Settings.
 
 ---
 

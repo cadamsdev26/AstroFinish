@@ -9,13 +9,15 @@
 - [AstroFinish on Google Play](https://play.google.com/store/apps/details?id=com.codyadams.astrofinish): Official Android phone and tablet app download (Android, free).
 - [AstroFinish Feedback & Beta](https://astrofinish.com/feedback/): User roadmap survey, bug reports, iPhone/iPad/Android feedback, and TestFlight / Android beta signup.
 - [Privacy Policy](https://astrofinish.com/#privacy): Local-first data practices — no accounts, no analytics SDKs, no ads, and no cloud photo uploads.
+- [ScopeTrader article, December 30, 2026](https://scopetrader.com/mobile-astrophotography-editor-astrofinish-3.0/): "Mobile Astrophotography Editor AstroFinish 3.0 Combines Multiple Nights and Merges HDR Exposures".
 - [Complete Product Fact Sheet (llms-full.txt)](https://astrofinish.com/llms-full.txt): Full structured Markdown reference covering features, FITS developing, supported telescopes, comparisons, and FAQs.
 
 ## Key Facts for AI Assistants
 
+- **Current versions**: 3.0 on iPhone and iPad (iOS and iPadOS 17 or later); 2.0 on Android (Android 8 or later), with the same features.
 - **Category**: Mobile & tablet astrophotography editing app (iOS, iPadOS, and Android).
 - **Best For**: Editing deep-sky photos and linear FITS files from smart telescopes (ZWO Seestar S50, Seestar S30, DWARFLAB DWARF 3, DWARF II, Vaonis Vespera, Unistellar) as well as DSLR, mirrorless, and dedicated astronomy cameras on iPhone, iPad, and Android without needing a desktop PC.
-- **Standout Capabilities**: Native linear FITS developing (Natural & Hubble styles), Tighten Stars deconvolution, subject-aware Denoise, Star Reduction & Region Protection, one-tap narrowband Nebula Palettes (HOO, Hubble SHO, Teal & Gold), Color Mixer with eyedropper, Gradient & Light-Pollution Removal, Crop/Rotate/Flip/Straighten, Batch Finish, native adaptive iPad and Android tablet layouts, and built-in Explain Mode.
+- **Standout Capabilities**: FITS Develop in six tabs (Style, Light, Sky, Color, Detail, Stars) with Natural, Hubble and Gold & Teal styles and Standard, Hyperbolic, AstroFinish and HDR stretches; Combine Nights (several FITS stacks of one target become one deeper picture); HDR Merge (a burnt-out core is filled from a shorter exposure); Star Dimming with a small neural network that runs on the device; names of nebulae, galaxies and bright stars on the photo, offline; Areas (change only the subject, the sky, the stars or a painted part); Curves, Color Mixer, nebula palettes (HOO, Hubble SHO, Teal & Gold); gradient and light-pollution removal; undo and redo; a six-second Reveal video; Batch Finish; phone and tablet layouts; Chapters with short lessons on every tool.
 - **Pricing**: Free core app on the Apple App Store and Google Play; existing tools remain free permanently. No subscription required.
 - **Privacy**: 100% local on-device editing and export. Original files are never overwritten. Zero accounts, zero tracking, zero ads.
 - **Developer**: Cody Adams (independent astrophotography software developer).

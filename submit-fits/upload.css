@@ -1,10 +1,10 @@
 /* AstroFinish · FITS support */
 :root {
   color-scheme:dark;
-  --canvas:#090b0e;
+  --canvas:#061120;
   --ink:#f5f6f7;
-  --soft:#abb1ba;
-  --accent:#9cdeeb;
+  --soft:#c3d0dc;
+  --accent:#f3f6f8;
   --edge:#ffffff24;
   --warm:#ffb29a;
   --gutter:clamp(32px,4vw,82px);
@@ -131,7 +131,7 @@ h1 {font-size:clamp(44px,4.1vw,58px);line-height:1.1;font-weight:650;letter-spac
   justify-content:center;gap:9px;font-size:15px;font-weight:600;letter-spacing:-.01em;
   border-radius:10px;padding:12px 24px;min-height:48px;transition:background-color .2s;
 }
-.choose,.primary { color:#08191d;background:var(--accent) }
+.choose,.primary { color:#0a1826;background:var(--accent) }
 .choose svg { display:none }
 .dropzone:hover .choose,.primary:hover:not(:disabled) { background:#b5e9f3 }
 .limits { color:var(--soft);font-size:13px;margin-top:16px;font-variant-numeric:tabular-nums }
